@@ -52,6 +52,9 @@ function setSyncStatus(state, extra){
     pill.style.color = state==='saved'||state==='connected' ? 'var(--emerald-light)'
       : state==='error'||state==='offline' ? 'var(--amber)' : 'var(--muted)';
   }
+  const side = $('sidebarGoogleStatus');
+  if(side && !(typeof googleSignedIn==='function' && googleSignedIn()))
+    side.textContent = labels[state] || state;
   const detail = $('syncStatusText');
   if(detail){
     const last = syncConfig().lastSynced;
@@ -67,7 +70,9 @@ function updateSyncUI(){
   const cfg = syncConfig();
   const banner = $('syncBanner');
   if(banner)
-    banner.hidden = !!cfg.url || localStorage.getItem(LS_SYNC_BANNER) === '1';
+    banner.hidden = !!cfg.url ||
+      (typeof googleSignedIn === 'function' && googleSignedIn()) ||
+      localStorage.getItem(LS_SYNC_BANNER) === '1';
   const panel = $('syncConnectedInfo');
   if(panel){
     if(cfg.url){
@@ -96,6 +101,10 @@ function rememberSheet(data){
 /* Called from saveTrades()/saveSettings() — debounced auto-sync. */
 function scheduleSync(){
   if(applyingRemote) return;
+  // One-click Google sign-in takes precedence when signed in.
+  if(typeof googleSignedIn === 'function' && googleSignedIn()){
+    scheduleGoogleSync(); return;
+  }
   const cfg = syncConfig();
   if(!cfg.url) { setSyncStatus('off'); return; }
   setSyncStatus('syncing');
@@ -303,7 +312,9 @@ function fillSyncForm(){
   const cfg = syncConfig();
   if($('sync-url')) $('sync-url').value = cfg.url || '';
   if($('sync-token')) $('sync-token').value = cfg.token || '';
-  setSyncStatus(cfg.url ? 'connected' : 'off');
+  if(typeof googleSignedIn === 'function' && googleSignedIn())
+    setGoogleStatus('saved');
+  else setSyncStatus(cfg.url ? 'connected' : 'off');
   updateSyncUI();
 }
 document.addEventListener('DOMContentLoaded', ()=>{
@@ -341,6 +352,13 @@ document.addEventListener('DOMContentLoaded', ()=>{
     fillSyncForm(); toast('Disconnected. Your journal stays in this browser.');
   });
   fillSyncForm();
-  if(syncConfig().url) pullSync(false); // fresh data on open, then auto-sync keeps it current
+  // Apps Script pull only when not signed in with one-click Google
+  // (google-auth.js pulls on sign-in / session restore itself).
+  if(syncConfig().url &&
+     !(typeof googleSignedIn === 'function' && googleSignedIn()))
+    pullSync(false);
 });
-window.addEventListener('online', ()=>{ if(syncConfig().url) pushSync(false); });
+window.addEventListener('online', ()=>{
+  if(typeof googleSignedIn === 'function' && googleSignedIn()) return; // google-auth.js handles it
+  if(syncConfig().url) pushSync(false);
+});
