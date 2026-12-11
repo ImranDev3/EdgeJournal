@@ -373,3 +373,32 @@
     .ticker-track{animation:none}
     .ticker-viewport{overflow-x:auto}
   }
+
+  /* ---------- Google Drive sync banner + setup wizard (blue/white) ---------- */
+  .sync-banner{display:flex;align-items:center;gap:16px;margin-bottom:20px;padding:16px 20px;
+    border-radius:16px;border:1px solid var(--border);
+    background:linear-gradient(90deg,#e8f0fe,#ffffff);box-shadow:var(--shadow)}
+  .sync-banner[hidden]{display:none}
+  .sync-banner-icon{font-size:26px;flex:none}
+  .sync-banner-text{flex:1;display:flex;flex-direction:column;gap:2px}
+  .sync-banner-text b{color:#0b1f4d;font-size:15.5px}
+  .sync-banner-text span{color:var(--muted);font-size:13.5px;line-height:1.55}
+  .sync-banner-x{flex:none}
+  .sync-connected{margin-bottom:16px;padding:14px 18px;border-radius:14px;
+    border:1px solid var(--border);background:#e8f0fe;color:#0b3a9e;
+    font-size:14px;line-height:1.7;font-weight:600}
+  .sync-connected a{color:var(--gold);font-weight:800}
+  .wizard-steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+  .wizard-dot{padding:6px 14px;border-radius:999px;border:1px solid var(--border-soft);
+    color:var(--muted);font-size:12.5px;font-weight:700;background:#ffffff}
+  .wizard-dot.active{background:linear-gradient(135deg,var(--gold-light),var(--gold));
+    color:#ffffff;border-color:transparent}
+  .wizard-dot.done{background:#e8f0fe;color:#0b3a9e;border-color:var(--border)}
+  .wizard-text{color:var(--muted);font-size:14.5px;line-height:1.75;margin-bottom:14px}
+  .wizard-text b{color:var(--text)}
+  .wizard-list{margin:0 0 16px 20px;color:var(--muted);font-size:14.5px;line-height:2}
+  .wizard-list b{color:var(--text)}
+  .wizard-note{color:var(--faint);font-size:12.5px;line-height:1.7;margin-top:12px}
+  .wizard-nav{margin-top:20px}
+  .wizard-success{font-size:44px;text-align:center;margin-bottom:10px}
+  @media (max-width:640px){.sync-banner{flex-wrap:wrap}}
