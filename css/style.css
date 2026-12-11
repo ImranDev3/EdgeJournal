@@ -402,3 +402,8 @@
   .wizard-nav{margin-top:20px}
   .wizard-success{font-size:44px;text-align:center;margin-bottom:10px}
   @media (max-width:640px){.sync-banner{flex-wrap:wrap}}
+
+  /* One-click Google sign-in (blue-white) */
+  #googleBannerNote{color:#b45309;font-weight:600}
+  #googleBannerNote a,#googleStatusText a{color:var(--gold);font-weight:800}
+  .sync-banner .btn{flex:none}
