@@ -889,3 +889,17 @@
     body{background:#ffffff!important;color:#111111}
     .glass{border:1px solid #999999;box-shadow:none}
   }
+
+  /* Sidebar nav fix: side-items also carry .tab (white pill) — on the
+     dark navy sidebar inactive items must be transparent with light text */
+  .sidebar .side-item{background:transparent;color:#dce9fd;
+    border:1px solid transparent;box-shadow:none}
+  .sidebar .side-item .side-label,.sidebar .side-item .side-ico{color:inherit}
+  .sidebar .side-item:not(.active):hover,
+  body.sidebar-expanded .sidebar .side-item:not(.active):hover{
+    background:rgba(255,255,255,.12);color:#ffffff;border-color:rgba(255,255,255,.18)}
+  .sidebar .side-item.active{
+    background:linear-gradient(135deg,#2563eb,#1849cc);color:#ffffff;
+    border-color:rgba(255,255,255,.45);box-shadow:0 8px 22px rgba(0,0,0,.35)}
+  .sidebar .side-item:focus-visible{outline:3px solid rgba(125,211,252,.8);outline-offset:2px}
+  .sidebar .side-group,body.sidebar-expanded .sidebar .side-group{color:#a9c6fb}
