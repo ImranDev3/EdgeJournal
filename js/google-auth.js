@@ -108,6 +108,14 @@ function updateGoogleUI(){
   document.querySelectorAll('[data-google-signout]').forEach(btn=>{
     btn.hidden = !signedIn;
   });
+  const avatar = $('topAvatar');
+  if(avatar){
+    const who = googleWho();
+    avatar.textContent = signedIn && who
+      ? who.trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase() : 'EJ';
+    avatar.title = signedIn && googleUser && googleUser.email
+      ? 'Signed in as ' + googleUser.email : 'Account & settings';
+  }
   const sheetLink = $('googleSheetLink');
   if(sheetLink){
     sheetLink.hidden = !(signedIn && googleSheetUrl);

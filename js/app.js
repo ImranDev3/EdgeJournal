@@ -20,6 +20,10 @@ $('tabs').addEventListener('click', e=>{
   if(btn.dataset.view==='reports') renderReport();
   if(btn.dataset.view==='tools') renderTools();
   if(btn.dataset.view==='playbook'){ renderPlaybook(); renderPropTracker(); }
+  if(btn.dataset.view==='chart' && typeof openLiveChart==='function') openLiveChart();
+  if(btn.dataset.view==='news' && typeof renderNewsBoard==='function') renderNewsBoard();
+  document.querySelectorAll('.seg-btn').forEach(b=>
+    b.classList.toggle('active', b.dataset.goto===btn.dataset.view));
   window.scrollTo({top:0, behavior:'smooth'});
 });
 $('calPrev').addEventListener('click', ()=>{ calCursor.setMonth(calCursor.getMonth()-1); renderCalendar(); });
@@ -113,7 +117,7 @@ document.addEventListener('keydown', e=>{
   const tag=(e.target.tagName||'').toLowerCase();
   if(tag==='input'||tag==='textarea'||tag==='select'||e.target.isContentEditable) return;
   if(e.metaKey||e.ctrlKey||e.altKey) return;
-  const views=['dashboard','calendar','gallery','trades','analytics','reports','tools','playbook','import','settings'];
+  const views=['dashboard','calendar','gallery','trades','analytics','reports','chart','news','tools','playbook','import','settings'];
   if(e.key==='n'||e.key==='N'){ openForm(null); }
   else if(e.key==='/'){
     e.preventDefault();
@@ -121,7 +125,7 @@ document.addEventListener('keydown', e=>{
     const search=document.querySelector('[data-f="search"]'); if(search) search.focus();
   }
   else if(/^[0-9]$/.test(e.key)){
-    const idx=e.key==='0'?9:+e.key-1;
+    const idx=e.key==='0'?views.length-1:+e.key-1;
     if(views[idx]) document.querySelector(`[data-view="${views[idx]}"]`).click();
   }
 });
@@ -133,3 +137,43 @@ renderAll();
 window.addEventListener('resize', ()=>{
   if($('view-dashboard').classList.contains('active')) renderDashboard();
 });
+
+/* ---------- Sidebar collapse (desktop icons-only) ---------- */
+(function(){
+  try{ if(localStorage.getItem('edgejournal_sidebar')!=='rail')
+    document.body.classList.add('sidebar-expanded'); }catch(e){
+    document.body.classList.add('sidebar-expanded'); }
+  const btn=$('sidebarToggle');
+  if(btn) btn.addEventListener('click', ()=>{
+    const expanded=document.body.classList.toggle('sidebar-expanded');
+    try{ localStorage.setItem('edgejournal_sidebar', expanded?'expanded':'rail'); }catch(e){}
+  });
+})();
+
+/* ---------- Top bar: segmented switcher, search, avatar; board tabs ---------- */
+function gotoView(view){
+  const btn=document.querySelector(`.side-item[data-view="${view}"]`);
+  if(btn) btn.click();
+}
+document.querySelectorAll('[data-goto]').forEach(btn=>
+  btn.addEventListener('click', ()=>gotoView(btn.dataset.goto)));
+(function(){
+  const search=$('topSearch');
+  if(search) search.addEventListener('keydown', e=>{
+    if(e.key!=='Enter') return;
+    gotoView('gallery');
+    const box=document.querySelector('[data-filters="gallery"] [data-f="search"]');
+    if(box){ box.value=search.value; box.dispatchEvent(new Event('input',{bubbles:true})); }
+  });
+  const avatar=$('topAvatar');
+  if(avatar) avatar.addEventListener('click', ()=>gotoView('settings'));
+  document.querySelectorAll('.board-tab').forEach(tab=>
+    tab.addEventListener('click', ()=>{
+      document.querySelectorAll('.board-tab').forEach(t=>t.classList.toggle('active',t===tab));
+      document.querySelectorAll('.board-panel').forEach(panel=>
+        panel.hidden = panel.id !== 'board-'+tab.dataset.board);
+      if(tab.dataset.board==='metrics') renderDashboard();
+      if(tab.dataset.board==='calendar' && typeof renderBoardCalendar==='function') renderBoardCalendar();
+      if(tab.dataset.board==='news' && typeof renderNewsBoard==='function') renderNewsBoard();
+    }));
+})();

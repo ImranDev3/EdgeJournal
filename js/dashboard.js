@@ -241,6 +241,21 @@ function renderDashboard(){
   if(s.total) countUp($('heroPips'), s.pips, v=>fmtPips(v));
   else $('heroPips').textContent = '—';
   $('heroStreak').textContent = s.streak ? s.streak+' '+(s.streakType==='Win'?'wins':'losses') : '—';
+  // KPI strip (Net P&L / Win Rate / Profit Factor / Expectancy)
+  const netMoney = visibleTrades().reduce((sum,t)=>{
+    const profit=(t.profit!=='' && t.profit!=null && Number.isFinite(parseFloat(t.profit)))
+      ? parseFloat(t.profit) : num(t.rr)*(num(settings.startingBalance)||10000)*0.01;
+    return sum + profit - num(t.fees);
+  },0);
+  $('kpiNetMoney').textContent = s.total
+    ? (netMoney>=0?'+':'−') + '$' + Math.abs(Math.round(netMoney)).toLocaleString() + ' approx. (1R = 1% of start balance)'
+    : 'add trades to see P&L';
+  $('heroNetR').className = 'kpi-value ' + (s.netR>=0?'pos':'neg');
+  $('heroWinRate').className = 'kpi-value ' + (s.winRate>=50?'pos':'');
+  $('heroPF').className = 'kpi-value ' + (s.pf>=1?'pos':'neg');
+  $('kpiWinHint').textContent = s.total ? `${s.wins}W · ${s.losses}L · ${s.bes}BE` : 'of decided trades';
+  $('heroExpectancy').textContent = s.total ? fmtR(s.expectancy) : '—';
+  $('heroExpectancy').className = 'kpi-value ' + (s.expectancy>=0?'pos':'neg');
   $('heroLine').textContent = s.total
     ? `You have journalled ${s.total} trades (${s.wins} wins, ${s.losses} losses, ${s.bes} breakeven). Keep reviewing — that is where the edge compounds.`
     : 'Every trade you journal makes your edge clearer. Add your first trade to begin.';
@@ -377,3 +392,46 @@ function renderTilt(){
     : 'No tilt signals. Discipline is holding — keep journaling every trade.';
 }
 
+
+/* ---------- Dashboard Calendar board: heatmap + daily/weekly P&L bars ---------- */
+function pnlBars(rows){
+  if(!rows.length) return '<p style="color:var(--muted);font-size:13.5px">No trades yet.</p>';
+  const maxAbs=Math.max(1,...rows.map(r=>Math.abs(r[1])));
+  return rows.map(([label,v])=>{
+    const w=Math.abs(v)/maxAbs*50;
+    const style=v>=0?`left:50%;width:${w}%`:`right:50%;width:${w}%`;
+    return `<div class="pnl-bar-row"><div>${esc(label)}</div>
+      <div class="pnl-bar-track"><div class="pnl-bar ${v>=0?'pos':'neg'}" style="${style}"></div></div>
+      <div class="${v>=0?'pos':'neg'}" style="text-align:right;font-weight:700">${fmtR(v)}</div></div>`;
+  }).join('');
+}
+function renderBoardCalendar(){
+  const list=visibleTrades();
+  const byDay={};
+  for(const t of list) byDay[t.date]=(byDay[t.date]||0)+num(t.rr);
+  // Heatmap: last ~26 weeks, one cell per day
+  const heat=$('boardHeatmap');
+  if(heat){
+    const cells=[]; const today=new Date(); today.setHours(12,0,0,0);
+    const start=new Date(today); start.setDate(start.getDate()-181);
+    start.setDate(start.getDate()-start.getDay());
+    for(let d=new Date(start); d<=today; d.setDate(d.getDate()+1)){
+      const key=d.toISOString().slice(0,10); const v=byDay[key];
+      const bg=v==null?'':v>0?`background:rgba(13,148,136,${Math.min(.25+Math.abs(v)*.18,.95)})`
+        :v<0?`background:rgba(225,29,72,${Math.min(.25+Math.abs(v)*.18,.95)})`:'background:rgba(245,181,68,.6)';
+      cells.push(`<span class="heat-cell" style="${bg}" title="${key}${v==null?'':' · '+fmtR(v)}"></span>`);
+    }
+    heat.innerHTML=cells.join('');
+  }
+  const days=Object.keys(byDay).sort().slice(-14)
+    .map(d=>[new Date(d+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'}), byDay[d]]);
+  if($('boardDailyBars')) $('boardDailyBars').innerHTML=pnlBars(days);
+  const byWeek={};
+  for(const t of list){
+    const d=new Date(t.date+'T12:00:00'); d.setDate(d.getDate()-d.getDay());
+    const key=d.toISOString().slice(0,10); byWeek[key]=(byWeek[key]||0)+num(t.rr);
+  }
+  const weeks=Object.keys(byWeek).sort().slice(-8)
+    .map(d=>['Wk '+new Date(d+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'}), byWeek[d]]);
+  if($('boardWeeklyBars')) $('boardWeeklyBars').innerHTML=pnlBars(weeks);
+}
