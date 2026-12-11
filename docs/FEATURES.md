@@ -3,7 +3,7 @@
 Everything below is free and open source (MIT). No account, no subscription.
 
 ## Sections (separate, one at a time)
-Dashboard · Calendar · Gallery · Trades · Analytics · Reports · Tools ·
+Dashboard · Calendar · Gallery · Trades · Analytics · Reports · Live Chart · News · Tools ·
 Playbook · Import / Connect · Settings
 
 ## Dashboard (home)
