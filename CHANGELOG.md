@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — Blue & white redesign
+- Restyled the whole app to a blue + white color combination: always-white
+  background, blue (#1849CC) primary, navy text, white cards; charts,
+  calendar, ticker and logo recolored blue. Features unchanged.
+
 ## v3.0.0 — Organized repo, Google Sheets database, live news
 - Restructured into a professional multi-file repo (`css/`, `js/` modules,
   `apps-script/`, `docs/`), still no build step and `file://`-friendly

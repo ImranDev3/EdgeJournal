@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EdgeJournal — Open-Source Trading Journal</title>
-<meta name="theme-color" content="#07090d">
+<meta name="theme-color" content="#ffffff">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="EdgeJournal">
-<link rel="manifest" href='data:application/manifest+json,{"name":"EdgeJournal","short_name":"EdgeJournal","description":"Open-source trading journal","start_url":".","scope":".","display":"standalone","background_color":"%2307090d","theme_color":"%2307090d","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27urn:svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2722%27 fill=%27%23d4af37%27/%3E%3Cpath d=%27M22 68 L42 46 L56 58 L78 32%27 stroke=%27%231a1405%27 stroke-width=%279%27 fill=%27none%27 stroke-linecap=%27round%27/%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml","purpose":"any"}]}'>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='urn:svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23d4af37'/%3E%3Cpath d='M22 68 L42 46 L56 58 L78 32' stroke='%231a1405' stroke-width='9' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="manifest" href='data:application/manifest+json,{"name":"EdgeJournal","short_name":"EdgeJournal","description":"Open-source trading journal","start_url":".","scope":".","display":"standalone","background_color":"%23ffffff","theme_color":"%23ffffff","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27urn:svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2722%27 fill=%27%231849cc%27/%3E%3Cpath d=%27M22 68 L42 46 L56 58 L78 32%27 stroke=%27%23ffffff%27 stroke-width=%279%27 fill=%27none%27 stroke-linecap=%27round%27/%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml","purpose":"any"}]}'>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='urn:svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231849cc'/%3E%3Cpath d='M22 68 L42 46 L56 58 L78 32' stroke='%23ffffff' stroke-width='9' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta name="description" content="EdgeJournal is a free, open-source trading journal. Track trades, review your calendar, and analyse your edge — all in one beautiful page. Your data never leaves your browser.">
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -22,7 +22,7 @@
     <div class="brand">
       <!-- Logo: open journal with a rising chart line (inline SVG) -->
       <div class="logo" aria-hidden="true">
-        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1a1405"
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ffffff"
              stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 5.5C10.6 4.3 8.7 3.8 5.6 3.8H4v15.4h1.6c3.1 0 5 .5 6.4 1.7"/>
           <path d="M12 5.5c1.4-1.2 3.3-1.7 6.4-1.7H20v15.4h-1.6c-3.1 0-5 .5-6.4 1.7"/>
@@ -38,7 +38,7 @@
     </div>
     <div class="top-actions">
       <select class="account-select" id="accountSwitch" title="Switch account profile"></select>
-      <button class="btn btn-sm" id="themeBtn" title="Toggle light / dark theme">☀️ Light</button>
+      <button class="btn btn-sm" id="themeBtn" title="Toggle white / light-blue theme">🌙 Dark</button>
       <span class="badge" id="syncPill" title="Google Sheets sync status">○ Local only</span>
       <span class="badge">Open Source</span>
       <button class="btn btn-gold" id="addTradeBtn">＋ Add Trade</button>
@@ -92,7 +92,7 @@
             <button class="btn btn-sm" id="equityModeMoney">$ Balance</button>
             <label style="font-size:12.5px;color:var(--muted)">Start $
               <input id="startingBalance" type="number" value="10000"
-                style="width:92px;font-family:inherit;color:var(--text);background:rgba(0,0,0,.32);
+                style="width:92px;font-family:inherit;color:var(--text);background:rgba(255,255,255,.92);
                 border:1px solid var(--border-soft);border-radius:9px;padding:7px 10px;outline:none">
             </label>
           </div>
@@ -128,7 +128,7 @@
         <div class="goal-wrap">
           <svg class="ring" viewBox="0 0 120 120">
             <defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#f5d67b"/><stop offset="100%" stop-color="#10b981"/>
+              <stop offset="0%" stop-color="#1849cc"/><stop offset="100%" stop-color="#38bdf8"/>
             </linearGradient></defs>
             <circle class="track" cx="60" cy="60" r="52" fill="none" stroke-width="11"/>
             <circle class="prog" id="goalRing" cx="60" cy="60" r="52" fill="none" stroke-width="11"
@@ -181,7 +181,7 @@
         </div>
       </div>
       <div class="cal-grid" id="calGrid"></div>
-      <p style="color:var(--faint);font-size:12.5px;margin-top:12px">Tip: click a day to see its trades and journal note. Day colour shows net R intensity; a gold dot means a note exists.</p>
+      <p style="color:var(--faint);font-size:12.5px;margin-top:12px">Tip: click a day to see its trades and journal note. Day colour shows net R intensity; a blue dot means a note exists.</p>
     </div>
     <div class="glass" id="dayDetail" style="margin-top:20px" hidden></div>
     <div class="glass" style="margin-top:20px">
@@ -262,11 +262,11 @@
         <div class="section-sub">Daily net R over the last year — green days paid you, red days charged tuition</div></div></div>
       <div class="heatmap"><div class="heat-grid" id="heatmap"></div></div>
       <div class="heat-legend">Loss
-        <span class="heat-cell" style="background:rgba(251,77,109,.85)"></span>
-        <span class="heat-cell" style="background:rgba(251,77,109,.4)"></span>
+        <span class="heat-cell" style="background:rgba(225,29,72,.85)"></span>
+        <span class="heat-cell" style="background:rgba(225,29,72,.4)"></span>
         <span class="heat-cell"></span>
-        <span class="heat-cell" style="background:rgba(16,185,129,.4)"></span>
-        <span class="heat-cell" style="background:rgba(16,185,129,.9)"></span> Profit</div>
+        <span class="heat-cell" style="background:rgba(24,73,204,.35)"></span>
+        <span class="heat-cell" style="background:rgba(24,73,204,.9)"></span> Profit</div>
     </div>
 
     <div class="grid charts-grid">

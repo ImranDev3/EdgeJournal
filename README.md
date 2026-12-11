@@ -15,10 +15,10 @@ and, if you connect it, in your own Google Sheet.**
 ⭐ **If EdgeJournal helps your trading, star the repo** — it helps other
 traders find a free journal instead of a $59/month subscription.
 
-![License: MIT](https://img.shields.io/badge/License-MIT-d4af37.svg)
-![PRs Welcome](https://img.shields.io/badge/PRs-welcome-10b981.svg)
-![Made with HTML CSS JS](https://img.shields.io/badge/Made%20with-HTML%20%C2%B7%20CSS%20%C2%B7%20JS-12161f.svg)
-![No build step](https://img.shields.io/badge/Build-none%20required-12161f.svg)
+![License: MIT](https://img.shields.io/badge/License-MIT-1849cc.svg)
+![PRs Welcome](https://img.shields.io/badge/PRs-welcome-2563eb.svg)
+![Made with HTML CSS JS](https://img.shields.io/badge/Made%20with-HTML%20%C2%B7%20CSS%20%C2%B7%20JS-1849cc.svg)
+![No build step](https://img.shields.io/badge/Build-none%20required-1849cc.svg)
 
 ---
 
@@ -126,7 +126,7 @@ Gallery and Analytics exactly like manual ones, tagged with their source:
   every section; imports land in the selected account
 - Extra trade fields: fees/commission, profit $, MAE/MFE, partial exits,
   plan-followed, mistake tags, strategy link
-- **Light/dark theme**, keyboard shortcuts (`N` new trade, `1`–`9`/`0`
+- **Blue & white theme** (white background, blue accents; white/light-blue toggle), keyboard shortcuts (`N` new trade, `1`–`9`/`0`
   sections, `/` search), drag-and-drop import, paste chart screenshots from
   clipboard, undo delete, backup reminders, PWA-ready meta/manifest
   (a service worker needs a separate file, so full offline install depends on
@@ -146,7 +146,7 @@ Gallery and Analytics exactly like manual ones, tagged with their source:
 - Export **JSON** backup / **CSV**, restore from backup, load demo data, clear all
 
 ### 🎨 Design
-- Luxury dark theme (light theme included): deep charcoal, gold and emerald, glassmorphism cards
+- Professional blue & white design: always-white background, blue (#1849CC) accents, navy text, soft white cards with blue-grey borders
 - Clean typography, generous spacing, subtle animations, fully responsive
 - Organized multi-file repo (`css/`, `js/` modules, `apps-script/`, `docs/`) —
   no frameworks, no CDN, no build step; works on GitHub Pages, Netlify and `file://`
@@ -233,7 +233,7 @@ Dashboard ticker. Use **Export JSON** in Settings to keep a backup you control.
 
 ```
 index.html            markup + section shells
-css/style.css         luxury design system (dark + light)
+css/style.css         blue & white design system
 js/state.js           storage, settings, demo data
 js/utils.js           helpers, statistics
 js/dashboard.js       animated equity curve, goal, tilt meter
