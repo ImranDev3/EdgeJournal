@@ -68,5 +68,5 @@ Playbook · Import / Connect · Settings
 - Account profiles with switcher filtering every section
 - Extra fields: fees, profit $, MAE/MFE, partial exits, plan-followed,
   mistake tags, strategy link, trade review score 0–100
-- Light/dark theme, keyboard shortcuts, PWA-ready meta/manifest
-- Luxury charcoal/gold/emerald design, clean spacing, fully responsive
+- Blue & white theme (white background, blue accents), keyboard shortcuts, PWA-ready meta/manifest
+- Professional blue/white design, clean spacing, fully responsive
