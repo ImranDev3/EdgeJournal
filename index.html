@@ -15,6 +15,42 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<div class="layout">
+  <!-- ================= Left sidebar navigation ================= -->
+  <aside class="sidebar" id="sidebar">
+    <div class="side-brand">
+      <div class="logo" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.5C10.6 4.3 8.7 3.8 5.6 3.8H4v15.4h1.6c3.1 0 5 .5 6.4 1.7"/><path d="M12 5.5c1.4-1.2 3.3-1.7 6.4-1.7H20v15.4h-1.6c-3.1 0-5 .5-6.4 1.7"/><path d="M12 5.5v15.4"/><path d="M6.2 14.6l2.4-2.6 1.7 1.6 2.3-2.9" stroke-width="2.3"/><path d="M14.6 10.7h-2.1M14.6 10.7v2.1" stroke-width="2.3"/></svg>
+      </div>
+      <div class="side-brand-text"><h1>Edge<span>Journal</span></h1><p>Open-source trading journal</p></div>
+      <button class="side-collapse" id="sidebarToggle" title="Collapse sidebar" aria-label="Collapse sidebar">‹</button>
+    </div>
+    <nav class="tabs side-nav" id="tabs" aria-label="Sections">
+      <div class="side-group">Main</div>
+      <button class="tab side-item active" data-view="dashboard" title="Dashboard"><svg class="side-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span class="side-label">Dashboard</span></button>
+      <button class="tab side-item" data-view="calendar" title="Calendar"><svg class="side-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="side-label">Calendar</span></button>
+      <button class="tab side-item" data-view="gallery" title="Gallery"><svg class="side-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-5 3 3 3-3 5 5"/></svg><span class="side-label">Gallery</span></button>
+      <button class="tab side-item" data-view="trades" title="Trades"><svg class="side-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="side-label">Trades</span></button>
+      <div class="side-group">Markets</div>
+      <button class="tab side-item" data-view="chart" title="Live Chart"><svg class="side-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-6 4 3 6-8"/><path d="M14 6h4v4"/><path d="M3 21h18"/></svg><span class="side-label">Chart</span></button>
+      <button class="tab side-item" data-view="news" title="News"><svg class="side-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 8h3v9a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7M7 17h4"/></svg><span class="side-label">News</span></button>
+      <div class="side-group">Analyse</div>
+      <button class="tab side-item" data-view="analytics" title="Analytics"><svg class="side-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span class="side-label">Analytics</span></button>
+      <button class="tab side-item" data-view="reports" title="Reports"><svg class="side-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg><span class="side-label">Reports</span></button>
+      <button class="tab side-item" data-view="playbook" title="Playbook"><svg class="side-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><span class="side-label">Playbook</span></button>
+      <div class="side-group">Manage</div>
+      <button class="tab side-item" data-view="tools" title="Tools"><svg class="side-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5L3 17.6V21h3.4l6.3-6.3a4 4 0 0 0 5-5.4l-2.8 2.8-2.1-.7-.7-2.1z"/></svg><span class="side-label">Tools</span></button>
+      <button class="tab side-item" data-view="import" title="Import / Connect"><svg class="side-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span class="side-label">Import</span></button>
+      <button class="tab side-item" data-view="settings" title="Settings"><svg class="side-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg><span class="side-label">Settings</span></button>
+    </nav>
+    <div class="side-foot">
+      <div class="side-google" id="sidebarGoogleStatus">○ Local only</div>
+      <button class="btn btn-gold btn-sm side-google-btn" data-google-signin title="Sign in with Google">G Sign in</button>
+      <button class="btn btn-sm side-google-btn" data-google-signout hidden>Sign out</button>
+      <button class="btn btn-sm side-google-btn" id="themeBtn" title="Toggle white / light-blue theme">🌙</button>
+      <span class="badge side-badge">Open Source</span>
+    </div>
+  </aside>
 <div class="wrap">
 
   <!-- ================= Header ================= -->
@@ -36,34 +72,28 @@
         <p>Your trades. Your edge. Beautifully journalled.</p>
       </div>
     </div>
+    <div class="segmented" role="group" aria-label="Quick switch">
+      <button class="seg-btn active" data-goto="dashboard">Dashboard</button>
+      <button class="seg-btn" data-goto="calendar">Calendar</button>
+      <button class="seg-btn" data-goto="news">News</button>
+    </div>
     <div class="top-actions">
+      <input class="top-search" id="topSearch" type="search" placeholder="Search trades…" aria-label="Search trades">
+      <span class="session-pill" id="topSessionPill" title="Trading sessions (UTC hours, approximate)">● Sessions…</span>
       <select class="account-select" id="accountSwitch" title="Switch account profile"></select>
-      <button class="btn btn-sm" id="themeBtn" title="Toggle white / light-blue theme">🌙 Dark</button>
       <span class="badge" id="syncPill" title="Google Sheets sync status">○ Local only</span>
-      <span class="badge">Open Source</span>
       <button class="btn btn-gold" id="addTradeBtn">＋ Add Trade</button>
+      <button class="top-avatar" id="topAvatar" title="Account & settings" aria-label="Account and settings">EJ</button>
     </div>
   </header>
 
-  <!-- ================= Tabs ================= -->
-  <nav class="tabs" id="tabs">
-    <button class="tab active" data-view="dashboard">Dashboard</button>
-    <button class="tab" data-view="calendar">Calendar</button>
-    <button class="tab" data-view="gallery">Gallery</button>
-    <button class="tab" data-view="trades">Trades</button>
-    <button class="tab" data-view="analytics">Analytics</button>
-    <button class="tab" data-view="reports">Reports</button>
-    <button class="tab" data-view="tools">Tools</button>
-    <button class="tab" data-view="playbook">Playbook</button>
-    <button class="tab" data-view="import">Import / Connect</button>
-    <button class="tab" data-view="settings">Settings</button>
-  </nav>
 
   <!-- ================= Dashboard ================= -->
   <section class="view active" id="view-dashboard">
     <div class="news-ticker" id="newsTickerWrap" title="Live forex news — click for the full economic calendar">
       <span class="ticker-label">📰 LIVE</span>
-      <div class="ticker-viewport"><div class="ticker-track" id="newsTickerTrack"></div></div>
+      <div class="ticker-viewport"><div class="ticker-track" id="newsTickerTrack"><span class="ticker-half"><span class="ticker-item">📰 Loading live market news…</span></span></div></div>
+      <button class="ticker-retry" id="newsRetryBtn" title="Refresh news & prices" aria-label="Refresh news">↻</button>
     </div>
     <div class="banner info" id="newsAlertBanner"></div>
     <div class="banner danger" id="dailyLossBanner"></div>
@@ -79,18 +109,28 @@
       <button class="btn btn-sm" id="syncBannerConnectBtn">Manual setup</button>
       <button class="x-btn sync-banner-x" id="syncBannerDismissBtn" title="Dismiss" aria-label="Dismiss">✕</button>
     </div>
-    <div class="glass hero">
-      <div class="label">Net Result</div>
-      <div class="big" id="heroNetR">+0.0R</div>
-      <p id="heroLine">Every trade you journal makes your edge clearer. Review the plan, the emotion, and the result — then repeat what works.</p>
-      <div class="hero-row">
-        <div class="item"><div class="k">Win Rate</div><div class="v" id="heroWinRate">—</div></div>
-        <div class="item"><div class="k">Profit Factor</div><div class="v" id="heroPF">—</div></div>
-        <div class="item"><div class="k">Total Pips</div><div class="v" id="heroPips">—</div></div>
-        <div class="item"><div class="k">Current Streak</div><div class="v" id="heroStreak">—</div></div>
-      </div>
+    <div class="kpi-strip">
+      <div class="glass kpi"><div class="kpi-label">Net P&amp;L</div>
+        <div class="kpi-value" id="heroNetR">+0.0R</div>
+        <div class="kpi-hint" id="kpiNetMoney">—</div></div>
+      <div class="glass kpi"><div class="kpi-label">Win Rate</div>
+        <div class="kpi-value" id="heroWinRate">—</div>
+        <div class="kpi-hint" id="kpiWinHint">of decided trades</div></div>
+      <div class="glass kpi"><div class="kpi-label">Profit Factor</div>
+        <div class="kpi-value" id="heroPF">—</div>
+        <div class="kpi-hint">gross win ÷ gross loss</div></div>
+      <div class="glass kpi"><div class="kpi-label">Expectancy</div>
+        <div class="kpi-value" id="heroExpectancy">—</div>
+        <div class="kpi-hint"><span id="heroPips">—</span> · streak <span id="heroStreak">—</span></div></div>
     </div>
+    <p class="kpi-line" id="heroLine">Every trade you journal makes your edge clearer.</p>
 
+    <div class="board-tabs" role="group" aria-label="Dashboard board">
+      <button class="board-tab active" data-board="metrics">Metrics</button>
+      <button class="board-tab" data-board="calendar">Calendar</button>
+      <button class="board-tab" data-board="news">News</button>
+    </div>
+    <div class="board-panel" id="board-metrics">
     <div class="grid stats-grid" id="statsGrid"></div>
 
     <div class="grid charts-grid">
@@ -164,6 +204,45 @@
         <div style="font-size:26px;font-weight:800" id="tiltScore">—</div></div>
       <div class="bar-track" style="height:16px"><div class="bar-fill" id="tiltBar" style="width:0%"></div></div>
       <p style="color:var(--muted);font-size:14px;margin-top:12px" id="tiltText"></p>
+    </div>
+
+    </div><!-- /board-metrics -->
+    <div class="board-panel" id="board-calendar" hidden>
+      <div class="board-cal-grid">
+        <div class="glass">
+          <div class="card-head"><div>
+            <div class="section-title">Calendar Heatmap</div>
+            <div class="section-sub">Daily net R — green paid you, red charged tuition. Click Calendar in the sidebar for the full month.</div></div></div>
+          <div class="heatmap"><div class="heat-grid" id="boardHeatmap"></div></div>
+          <div class="heat-legend">Loss
+            <span class="heat-cell" style="background:rgba(225,29,72,.85)"></span>
+            <span class="heat-cell" style="background:rgba(225,29,72,.4)"></span>
+            <span class="heat-cell"></span>
+            <span class="heat-cell" style="background:rgba(24,73,204,.35)"></span>
+            <span class="heat-cell" style="background:rgba(13,148,136,.9)"></span> Profit</div>
+        </div>
+        <div class="glass">
+          <div class="card-head"><div>
+            <div class="section-title">Daily / Weekly P&amp;L</div>
+            <div class="section-sub">Net R per day (last 14 traded days) and per week</div></div></div>
+          <div id="boardDailyBars"></div>
+          <div class="section-title" style="font-size:15px;margin:16px 0 6px">Weekly</div>
+          <div id="boardWeeklyBars"></div>
+        </div>
+      </div>
+    </div>
+    <div class="board-panel" id="board-news" hidden>
+      <div class="glass">
+        <div class="card-head"><div>
+          <div class="section-title">📰 News Board</div>
+          <div class="section-sub">Sessions now + next economic events (CPI, PMI, rate decisions…)</div></div>
+          <button class="btn btn-gold btn-sm" data-goto="news">Open full News →</button></div>
+        <div class="news-session-row" id="boardSessionRow"></div>
+        <div class="table-wrap"><table class="news-table">
+          <thead><tr><th>Time</th><th>Currency</th><th>Impact</th><th>Event</th><th>Actual</th><th>Forecast</th><th>Previous</th></tr></thead>
+          <tbody id="boardNewsBody"><tr><td colspan="7">Loading events…</td></tr></tbody>
+        </table></div>
+      </div>
     </div>
 
     <div class="toolbar">
@@ -327,6 +406,49 @@
       </div>
     </div>
     <div id="reportBody"></div>
+  </section>
+
+    <!-- ================= Live Chart ================= -->
+  <section class="view" id="view-chart">
+    <div class="glass" style="padding:22px">
+      <div class="card-head"><div>
+        <div class="section-title" style="font-size:22px">📈 Live Chart</div>
+        <div class="section-sub">Free live market chart by TradingView — pick a symbol and timeframe. Delayed/indicative on some feeds; not financial advice.</div></div>
+        <a class="btn btn-sm" id="tvOpenLink" href="https://www.tradingview.com/chart/?symbol=OANDA%3AXAUUSD" target="_blank" rel="noopener">↗ Open in TradingView</a>
+      </div>
+      <div class="chart-symbols" id="chartSymbols" role="group" aria-label="Symbol"></div>
+      <div class="chart-tfs" id="chartTimeframes" role="group" aria-label="Timeframe"></div>
+      <div class="tv-frame-wrap" id="tvFrameWrap">
+        <div class="tv-placeholder" id="tvPlaceholder">Chart loads when you open this section…</div>
+      </div>
+      <p style="color:var(--faint);font-size:12.5px;margin-top:12px">Powered by the free TradingView widget. If a symbol shows “only available on TradingView”, tap ↗ Open in TradingView.</p>
+    </div>
+  </section>
+
+    <!-- ================= News ================= -->
+  <section class="view" id="view-news">
+    <div class="card-head"><div>
+      <div class="section-title" style="font-size:22px">📰 News</div>
+      <div class="section-sub">Session clock + economic calendar — CPI, PMI, NFP, rate decisions and more, with actual / forecast / previous.</div></div>
+      <button class="btn btn-sm" id="newsBoardRefreshBtn">↻ Refresh</button></div>
+    <div class="grid clock-grid" id="newsSessionClock" style="margin-bottom:20px"></div>
+    <div class="glass">
+      <div class="card-head"><div>
+        <div class="section-title">Economic Calendar</div>
+        <div class="section-sub" id="newsBoardSub">This week · times in your local timezone</div></div>
+        <div class="filters" style="margin-bottom:0">
+          <label class="check-item" style="padding:0"><input type="checkbox" id="newsBoardHighOnly"> High impact only</label>
+          <select id="newsBoardCurrency"></select>
+        </div></div>
+      <div class="table-wrap"><table class="news-table">
+        <thead><tr><th>Time</th><th>Currency</th><th>Impact</th><th>Event</th><th>Actual</th><th>Forecast</th><th>Previous</th></tr></thead>
+        <tbody id="newsTableBody"><tr><td colspan="7">Loading events…</td></tr></tbody>
+      </table></div>
+      <p style="color:var(--faint);font-size:12.5px;margin-top:14px;line-height:1.7">
+        Calendar: ForexFactory weekly feed (via CORS proxy when the browser blocks the direct read) ·
+        Prices in the Dashboard ticker: Binance public data. Delayed/indicative only — not financial advice.
+        Always confirm red-folder events before trading around them.</p>
+    </div>
   </section>
 
   <!-- ================= Tools ================= -->
@@ -680,6 +802,7 @@
     Your journal lives in your browser — and, once connected, auto-saves to your own Google Sheet. No EdgeJournal server, ever.
   </footer>
 </div>
+</div><!-- /layout -->
 
 <!-- ================= Add / Edit trade modal ================= -->
 <div class="overlay" id="formOverlay">
@@ -940,6 +1063,7 @@
 <script src="js/sync.js"></script>
 <script src="js/google-config.js"></script>
 <script src="js/google-auth.js"></script>
+<script src="js/chart.js"></script>
 <script src="js/news.js"></script>
 <script src="js/app.js"></script>
 </body>

@@ -1,5 +1,35 @@
 # Changelog
 
+## Unreleased — Icon rail, KPI strip, News board
+- Clean SaaS app shell: **grouped left sidebar** (Main / Markets /
+  Analyse / Manage, Settings pinned at the bottom) that collapses to a
+  narrow ~76px icon rail (icon over tiny label), white sticky
+  top bar with logo, Dashboard/Calendar/News segmented switcher, trade
+  search, live session pill and account avatar
+- Dashboard **KPI strip**: Net P&L (R + approx. $), Win Rate, Profit
+  Factor, Expectancy; **board tabs** Metrics / Calendar (heatmap +
+  daily/weekly P&L bars) / News (sessions + next events)
+- Ticker + tables write event names directly (**CPI, PMI, FOMC, NFP**…)
+  with currency, impact tag and countdown
+- New **News section**: session clock cards + full economic calendar
+  table (time, currency, impact, event name e.g. CPI/PMI, actual /
+  forecast / previous) with high-impact + currency filters
+- Cards 16px radius, pale background, blue accent, green/red P&L
+
+## Unreleased — Left sidebar, Live Chart, news ticker fix
+- **Left sidebar navigation** (desktop fixed, collapsible to icons;
+  mobile bottom bar) with logo, all 11 sections, Google sign-in status
+  and button; blue active state on white
+- **Live Chart** section: free TradingView widget (lazy-loaded on open),
+  symbol chips (Gold, Silver, BTC, ETH, EUR/USD, GBP/USD, Nasdaq,
+  S&P 500, Oil) and timeframe chips (1m–1D), choice remembered
+- **News ticker fix**: the ForexFactory feed sends no CORS header, so
+  browsers blocked it and the ticker looked empty. Now: calendar via
+  direct + raced CORS proxies, prices via Binance data-api (CORS) with
+  Binance/CoinGecko fallbacks, built-in session/market status always
+  shown, ↻ retry button, cache never overwritten by empty results —
+  the ticker is never blank
+
 ## Unreleased — One-click Sign in with Google
 - Dashboard banner + Settings: primary **Sign in with Google** button
   (Google Identity Services OAuth token client, no server) with the

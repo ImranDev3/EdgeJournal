@@ -255,6 +255,7 @@ js/reports.js         history reports + Edge Finder
 js/tools.js           session clock, calculators, simulators
 js/playbook.js        strategies, auto-tag rules, prop firm tracker
 js/import.js          MetaTrader / CSV import
+js/chart.js           Live Chart (free TradingView widget)
 js/news.js            live news ticker + economic calendar
 js/sync.js            Google Sheets sync client (manual Apps Script fallback)
 js/google-config.js   Google Client ID for one-click sign-in (owner setup)
