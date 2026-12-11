@@ -410,11 +410,15 @@
 
     <!-- ================= Live Chart ================= -->
   <section class="view" id="view-chart">
-    <div class="glass" style="padding:22px">
+    <div class="glass chart-card">
       <div class="card-head"><div>
         <div class="section-title" style="font-size:22px">📈 Live Chart</div>
         <div class="section-sub">Free live market chart by TradingView — pick a symbol and timeframe. Delayed/indicative on some feeds; not financial advice.</div></div>
-        <a class="btn btn-sm" id="tvOpenLink" href="https://www.tradingview.com/chart/?symbol=OANDA%3AXAUUSD" target="_blank" rel="noopener">↗ Open in TradingView</a>
+        <div class="chart-actions">
+          <button class="btn btn-sm" id="chartExpandBtn" type="button" aria-pressed="false">⛶ Expand</button>
+          <button class="btn btn-sm btn-gold" id="chartFullscreenBtn" type="button">⛶ Fullscreen</button>
+          <a class="btn btn-sm" id="tvOpenLink" href="https://www.tradingview.com/chart/?symbol=OANDA%3AXAUUSD" target="_blank" rel="noopener">↗ Open in TradingView</a>
+        </div>
       </div>
       <div class="chart-symbols" id="chartSymbols" role="group" aria-label="Symbol"></div>
       <div class="chart-tfs" id="chartTimeframes" role="group" aria-label="Timeframe"></div>
