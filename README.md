@@ -132,12 +132,16 @@ Gallery and Analytics exactly like manual ones, tagged with their source:
   (a service worker needs a separate file, so full offline install depends on
   your host — the app itself already works offline as one file)
 
-### ☁️ Google Sheets Sync — your own auto-database
-- Connect **your Google account** once (free Apps Script, ~2 min setup):
-  an **“EdgeJournal Database”** spreadsheet auto-creates in your Drive and
-  your journal auto-syncs to it on every change
+### ☁️ Google Drive Database — your own auto-database
+- Click **Connect Google** on the Dashboard and follow the 3-step wizard
+  (one-time ~2 min): copy the connector code with one click, deploy it in
+  your Google account, paste the URL — your **“EdgeJournal Database”**
+  Google Sheet auto-creates in **your Drive**
+- Then it is **fully automatic**: every trade you add and every MetaTrader
+  or CSV import auto-saves to your Sheet; dashboard, calendar and reports
+  always use the same data. Header shows `Google Drive ✓ Synced`
 - Every person gets **their own** sheet in **their own** account — separate
-  data for you, your friend, anyone. Offline cache + last-write-wins
+  data for you, your friend, anyone. Offline queue + last-write-wins
 - Guide: [docs/GOOGLE_SHEETS_SYNC.md](docs/GOOGLE_SHEETS_SYNC.md)
 
 ### ⚙️ Settings

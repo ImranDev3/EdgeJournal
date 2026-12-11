@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased — Google Drive setup wizard
+- Dashboard "Connect your Google Drive database" banner + 3-step setup
+  wizard: one-click copy of the connector code (private token auto-generated
+  and embedded), guided Apps Script deploy, connect-and-create-database with
+  a direct link to your new Google Sheet
+- Status pill now reads "Google Drive ✓ Synced"; Settings shows connected
+  Sheet link + last-synced time; imports toast "Imported N trades → saving
+  to your Google Sheet…"; connector returns the spreadsheet URL
+
 ## Unreleased — Blue & white redesign
 - Restyled the whole app to a blue + white color combination: always-white
   background, blue (#1849CC) primary, navy text, white cards; charts,

@@ -68,6 +68,15 @@
     <div class="banner info" id="newsAlertBanner"></div>
     <div class="banner danger" id="dailyLossBanner"></div>
     <div class="banner info" id="backupBanner"></div>
+    <div class="sync-banner" id="syncBanner" hidden>
+      <div class="sync-banner-icon" aria-hidden="true">☁️</div>
+      <div class="sync-banner-text">
+        <b>Connect your Google Drive database</b>
+        <span>Your trades auto-save to your own Google Sheet — MetaTrader imports, manual trades, reports and calendar, all backed up automatically in your Drive. One-time 2-minute setup, then fully automatic.</span>
+      </div>
+      <button class="btn btn-gold btn-sm" id="syncBannerConnectBtn">Connect Google</button>
+      <button class="x-btn sync-banner-x" id="syncBannerDismissBtn" title="Dismiss" aria-label="Dismiss">✕</button>
+    </div>
     <div class="glass hero">
       <div class="label">Net Result</div>
       <div class="big" id="heroNetR">+0.0R</div>
@@ -593,17 +602,20 @@
         <label class="field">Status
           <input id="syncStatusText" readonly value="○ Local only"></label>
       </div>
+      <div class="sync-connected" id="syncConnectedInfo" hidden></div>
       <div class="toolbar">
-        <button class="btn btn-gold btn-sm" id="syncConnectBtn">Connect Google Sheets</button>
+        <button class="btn btn-gold btn-sm" id="syncWizardBtn">☁️ Open Setup Wizard</button>
+        <button class="btn btn-sm" id="syncConnectBtn">Connect Google Sheets</button>
         <button class="btn btn-sm" id="syncNowBtn">Sync Now (Push)</button>
         <button class="btn btn-sm" id="syncPullBtn">Pull from Sheet</button>
         <button class="btn btn-sm btn-danger" id="syncDisconnectBtn">Disconnect</button>
       </div>
       <p style="color:var(--faint);font-size:12.5px;margin-top:14px;line-height:1.7">
-        Setup in short: script.google.com → New project → paste <b>apps-script/Code.gs</b> from this repo →
-        set your token → Deploy → Web app → Execute as <b>Me</b>, access <b>Anyone with the link</b> →
-        copy the URL here. Auto-sync runs after every add / edit / delete / import;
-        conflicts resolve last-write-wins. Offline? Everything keeps working locally and syncs when you are back.
+        Easiest way: click <b>Open Setup Wizard</b> above — it copies the connector code for you
+        and walks you through the 2-minute one-time setup. After that everything is automatic:
+        every add / edit / delete / MetaTrader or CSV import auto-saves to your Google Sheet,
+        and reports &amp; calendar always read the same data. Offline? Everything keeps working
+        locally and syncs when you are back.
       </p>
     </div>
     <div class="grid analytics-grid" style="margin-top:20px">
@@ -648,7 +660,7 @@
 
   <footer>
     <b>EdgeJournal</b> — free &amp; open source (MIT).<br>
-    Your journal lives only in your browser (localStorage). Nothing is uploaded, ever.
+    Your journal lives in your browser — and, once connected, auto-saves to your own Google Sheet. No EdgeJournal server, ever.
   </footer>
 </div>
 
@@ -808,6 +820,89 @@
       Times in your local timezone. Delayed/indicative only — not financial advice.
       Always confirm red-folder events before trading around them.
     </p>
+  </div>
+</div>
+
+
+<!-- ================= Google Drive setup wizard ================= -->
+<div class="overlay" id="syncWizardOverlay">
+  <div class="modal" role="dialog" aria-modal="true" style="max-width:640px">
+    <div class="modal-head">
+      <h2>☁️ Connect Your Google Drive Database</h2>
+      <button class="x-btn" data-close="syncWizardOverlay">✕</button>
+    </div>
+    <div class="wizard-steps" id="wizardDots">
+      <span class="wizard-dot active" data-dot="1">1 · Copy code</span>
+      <span class="wizard-dot" data-dot="2">2 · Deploy</span>
+      <span class="wizard-dot" data-dot="3">3 · Connect</span>
+    </div>
+
+    <div class="wizard-panel" data-panel="1">
+      <p class="wizard-text">Your database will live in <b>your own Google Drive</b> — a Google Sheet called
+      <b>“EdgeJournal Database”</b> that creates itself. Nobody else can see it.
+      This one-time setup takes about 2 minutes; after that, every trade and MetaTrader import
+      saves there automatically.</p>
+      <ol class="wizard-list">
+        <li>Click <b>Copy connector code</b> below. (Your private sync token is already inside it.)</li>
+        <li>Click <b>Open Google Apps Script</b> and sign in with your Google account.</li>
+        <li>Click <b>New project</b>, delete the sample code, and paste the copied code.</li>
+      </ol>
+      <label class="field">Your private sync token (auto-generated, keep it secret)
+        <input id="wizard-token" type="text" readonly></label>
+      <div class="toolbar">
+        <button class="btn btn-gold btn-sm" id="wizardCopyBtn">📋 Copy Connector Code</button>
+        <a class="btn btn-sm" href="https://script.google.com" target="_blank" rel="noopener">↗ Open Google Apps Script</a>
+        <button class="btn btn-sm" id="wizardTokenBtn">↻ New Token</button>
+      </div>
+      <p class="wizard-note" id="wizardCopyNote"></p>
+      <div class="toolbar wizard-nav">
+        <button class="btn btn-gold btn-sm" data-wizard-next="2">I pasted the code → Next</button>
+      </div>
+    </div>
+
+    <div class="wizard-panel" data-panel="2" hidden>
+      <p class="wizard-text">Now publish your connector so EdgeJournal can talk to your Sheet:</p>
+      <ol class="wizard-list">
+        <li>In Apps Script, click <b>Deploy → New deployment</b>.</li>
+        <li>Click the gear ⚙️ and choose <b>Web app</b>.</li>
+        <li><b>Execute as:</b> Me &nbsp;·&nbsp; <b>Who has access:</b> Anyone with the link</li>
+        <li>Click <b>Deploy</b>, then <b>Authorize access</b> and allow your own script.</li>
+        <li>Copy the <b>Web App URL</b> (it ends with <b>/exec</b>).</li>
+      </ol>
+      <p class="wizard-note">“Anyone with the link” only lets the script receive requests —
+      your token (from Step 1) is what protects your data, so keep the URL + token private.</p>
+      <div class="toolbar wizard-nav">
+        <button class="btn btn-sm" data-wizard-next="1">← Back</button>
+        <button class="btn btn-gold btn-sm" data-wizard-next="3">I copied the URL → Next</button>
+      </div>
+    </div>
+
+    <div class="wizard-panel" data-panel="3" hidden>
+      <p class="wizard-text">Paste your Web App URL. EdgeJournal will create your
+      <b>“EdgeJournal Database”</b> Sheet in your Drive and save your current trades into it — automatically.</p>
+      <label class="field full">Apps Script Web App URL
+        <input id="wizard-url" type="url" placeholder="https://script.google.com/macros/s/…/exec"></label>
+      <label class="field full" style="margin-top:12px">Your sync token
+        <input id="wizard-token2" type="text"></label>
+      <p class="wizard-note" id="wizardStatus"></p>
+      <div class="toolbar wizard-nav">
+        <button class="btn btn-sm" data-wizard-next="2">← Back</button>
+        <button class="btn btn-gold btn-sm" id="wizardConnectBtn">Connect &amp; Create My Database</button>
+      </div>
+    </div>
+
+    <div class="wizard-panel" data-panel="4" hidden>
+      <div class="wizard-success">✅</div>
+      <p class="wizard-text" style="text-align:center" id="wizardSuccessText">
+        Connected! Your Google Sheet database is ready.</p>
+      <p class="wizard-text" style="text-align:center">From now on everything is automatic:
+      add a trade, edit, delete, or import from MetaTrader — it saves to your Google Sheet.
+      Reports and calendar always use the same data.</p>
+      <div class="toolbar" style="justify-content:center">
+        <a class="btn btn-gold btn-sm" id="wizardSheetLink" href="#" target="_blank" rel="noopener" hidden>↗ Open My Google Sheet</a>
+        <button class="btn btn-sm" data-close="syncWizardOverlay">Done</button>
+      </div>
+    </div>
   </div>
 </div>
 
