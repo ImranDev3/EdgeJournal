@@ -581,3 +581,13 @@
   .ticker-event-name{font-weight:800;color:#0b1f4d}
   .ticker-event-full{color:var(--muted);font-size:12.5px}
   @media (max-width:900px){.side-group{display:none!important}}
+
+  /* Sidebar header: 'EdgeJournal' must never clip against collapse btn */
+  body.sidebar-expanded .sidebar{width:252px}
+  .side-brand{gap:10px;padding-right:2px}
+  .side-brand-text{flex:1;min-width:0;overflow:visible}
+  .side-brand-text h1{font-size:18px;white-space:nowrap;overflow:visible}
+  .side-brand-text p{white-space:normal;line-height:1.35}
+  .side-collapse{margin-left:auto;flex:none}
+  .tv-events-frame{height:560px;min-height:480px}
+  @media (max-width:600px){.tv-events-frame{height:520px}}
