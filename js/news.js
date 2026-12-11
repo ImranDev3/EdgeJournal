@@ -14,17 +14,27 @@
 'use strict';
 
 const NEWS_FEED_URL = 'https://nfs.faireconomy.media/ff_calendar_thisweek.json';
-const NEWS_PROXY_URLS = [
+/* Tested 2026-12-11 from a browser origin: corsproxy.link returns the
+   feed with Access-Control-Allow-Origin:* (but rate-limits repeats,
+   hence the 6h cache below); allorigins/codetabs were 500/520/521,
+   corsproxy.io/cors.lol/corsfix need API keys/registration. Sources
+   are tried SEQUENTIALLY (not raced) so we never burn rate limits. */
+const NEWS_SOURCES = [
+  'https://corsproxy.link/?' + encodeURIComponent(NEWS_FEED_URL),
   'https://api.allorigins.win/raw?url=' + encodeURIComponent(NEWS_FEED_URL),
+  'https://api.codetabs.com/v1/proxy?quest=' + NEWS_FEED_URL,
   'https://api.allorigins.win/get?url=' + encodeURIComponent(NEWS_FEED_URL),
-  'https://api.codetabs.com/v1/proxy?quest=' + NEWS_FEED_URL
+  NEWS_FEED_URL
 ];
+const NEWS_CACHE_TTL = 6*3600000; // calendar cache good for 6 hours
 const PRICE_SYMBOLS = [['BTCUSDT','BTC'], ['PAXGUSDT','Gold (PAXG)'], ['ETHUSDT','ETH']];
 const LS_NEWS_CACHE = 'edgejournal_news_cache_v2';
 let newsEvents = [];
 let newsPrices = [];
 let newsDismissedAlert = '';
 let newsLoading = false;
+let newsCacheAt = 0;      // when the shown calendar was fetched
+let newsFromCache = false;
 
 function newsSettings(){
   return { show:true, highOnly:false, speed:'normal', ...(settings.news || {}) };
@@ -137,7 +147,10 @@ function renderTicker(){
   }
   if(!events.length){
     items.push(`<span class="ticker-item">📰 ${newsLoading ? 'Loading economic calendar…' :
-      'Economic calendar feed unreachable right now — tap ↻ to retry'}</span>`);
+      'Calendar feed unreachable — live TradingView calendar in News section · tap ↻ to retry'}</span>`);
+  } else if(newsFromCache && newsCacheAt){
+    items.push(`<span class="ticker-item">🗂️ <b>Calendar cached</b>
+      <span class="ticker-time">saved ${new Date(newsCacheAt).toLocaleString([], {day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}</span></span>`);
   }
   items.push(...sessionTickerItems());
   const html = items.join('<span class="ticker-sep">◆</span>');
@@ -209,9 +222,18 @@ function parseCalendar(data){
   return null;
 }
 async function fetchCalendarEvents(){
-  // Direct first (fast when CORS allows), then race the proxies.
-  try{ return await fetchFirstOk([NEWS_FEED_URL], 6000, parseCalendar); }
-  catch(e){ return fetchFirstOk(NEWS_PROXY_URLS, 10000, parseCalendar); }
+  // Sequential with per-source timeout: first good source wins,
+  // no parallel hammering (proxies rate-limit).
+  let lastErr;
+  for(const url of NEWS_SOURCES){
+    try{
+      const data = await fetchJson(url, 9000);
+      const parsed = parseCalendar(data);
+      if(parsed) return parsed;
+      lastErr = new Error('unexpected shape from ' + url);
+    }catch(e){ lastErr = e; }
+  }
+  throw lastErr || new Error('calendar unreachable');
 }
 async function fetchPrices(){
   const symbols = encodeURIComponent(JSON.stringify(PRICE_SYMBOLS.map(s=>s[0])));
@@ -251,14 +273,21 @@ async function fetchNews(force){
     if(cached && Array.isArray(cached.events)){
       if(!newsEvents.length) newsEvents = cached.events;
       if(!newsPrices.length) newsPrices = cached.prices || [];
-      cacheFresh = Date.now() - cached.at < 30*60000;
+      newsCacheAt = cached.at || 0;
+      newsFromCache = !!cached.events.length;
+      cacheFresh = Date.now() - cached.at < NEWS_CACHE_TTL;
     }
   }catch(e){}
   renderTicker();
   if(!force && cacheFresh && upcomingEvents().length) return;
   newsLoading = true; renderTicker();
   const jobs = [
-    fetchCalendarEvents().then(events=>{ newsEvents = events; renderTicker(); }).catch(()=>{}),
+    (cacheFresh && !force && upcomingEvents().length)
+      ? Promise.resolve() // 6h cache still good — don't burn proxy rate limits
+      : fetchCalendarEvents().then(events=>{
+          newsEvents = events; newsCacheAt = Date.now(); newsFromCache = false;
+          renderTicker(); if(typeof renderNewsBoard==='function') renderNewsBoard();
+        }).catch(()=>{}),
     fetchPrices().then(prices=>{ newsPrices = prices; renderTicker(); }).catch(()=>{})
   ];
   await Promise.allSettled(jobs);
@@ -267,7 +296,7 @@ async function fetchNews(force){
   if(newsEvents.length || newsPrices.length){
     try{
       localStorage.setItem(LS_NEWS_CACHE, JSON.stringify(
-        { at:Date.now(), events:newsEvents, prices:newsPrices }));
+        { at:newsCacheAt || Date.now(), events:newsEvents, prices:newsPrices }));
     }catch(e){}
   }
   renderTicker();
@@ -341,7 +370,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
 function newsTableRows(events){
   const now = Date.now();
   if(!events.length)
-    return '<tr><td colspan="7">No events to show — calendar feed unreachable right now. Tap ↻ Refresh; session status above still works.</td></tr>';
+    return '<tr><td colspan="7">Calendar feed unreachable right now — the live TradingView economic calendar below still shows CPI / PMI / NFP events. Tap ↻ Refresh to retry the table.</td></tr>';
   return events.map(ev=>{
     const t = eventTime(ev);
     const cls = t.getTime() < now ? 'past'
@@ -396,8 +425,11 @@ function renderNewsBoard(){
   if(body) body.innerHTML = newsTableRows(events);
   const sub = $('newsBoardSub');
   if(sub) sub.textContent = events.length
-    ? `${events.length} events this week · times in your local timezone · red = high impact (CPI, PMI, NFP, rates)`
-    : 'This week · times in your local timezone';
+    ? `${events.length} events this week · times in your local timezone · red = high impact (CPI, PMI, NFP, rates)` +
+      (newsFromCache && newsCacheAt
+        ? ` · cached ${new Date(newsCacheAt).toLocaleString([], {day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})} (feed refreshes every 6h)`
+        : '')
+    : 'This week · times in your local timezone · live TradingView calendar below always works';
   // Mini table (Dashboard News board): next 8 upcoming
   const mini = $('boardNewsBody');
   if(mini) mini.innerHTML = newsTableRows(upcomingEvents().slice(0,8));
