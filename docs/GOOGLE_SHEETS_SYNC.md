@@ -20,25 +20,43 @@ You ──► EdgeJournal (browser) ──► your Apps Script ──► your Go
 Friend ─► EdgeJournal (browser) ──► their Apps Script ─► their Google Sheet
 ```
 
-## Setup (one-time, ~2 minutes)
+## Setup (one-time, ~2 minutes — then fully automatic)
 
-1. Open **script.google.com** signed in to your Google account.
-2. **New project** → delete the sample code.
-3. Paste all of [`apps-script/Code.gs`](../apps-script/Code.gs).
-4. Set `SYNC_TOKEN` to your own secret word.
-5. **Deploy → New deployment → Web app**
+The easy way is the built-in **setup wizard**: on the Dashboard click
+**Connect Google** on the blue banner (or **Settings → Open Setup Wizard**).
+
+1. **Step 1 — Copy code:** click **Copy Connector Code** (your private sync
+   token is generated for you and already inside the code), then
+   **Open Google Apps Script**, sign in, **New project**, delete the sample
+   code and paste.
+2. **Step 2 — Deploy:** **Deploy → New deployment → Web app**
    - Execute as: **Me**
    - Who has access: **Anyone with the link**
-6. Approve permissions, copy the **Web App URL** (ends in `/exec`).
-7. EdgeJournal → **Settings → Google Sheets Sync** → paste URL + token →
-   **Connect Google Sheets**.
-8. Your database is auto-created and your journal syncs. The header pill
-   shows `● Sheets connected` / `✓ Saved to Sheets` from then on.
+   - **Deploy → Authorize access**, then copy the **Web App URL**
+     (ends in `/exec`).
+3. **Step 3 — Connect:** paste the URL in the wizard and click
+   **Connect & Create My Database**. Your **“EdgeJournal Database”** Sheet
+   auto-creates in your Drive, your current trades save into it, and the
+   wizard gives you a direct **Open My Google Sheet** link.
+
+From then on there is nothing to do: the header pill shows
+`Google Drive ✓ Synced`, and every add / edit / delete and every
+MetaTrader or CSV import auto-saves to your Sheet (you will see
+“Imported N trades → saving to your Google Sheet…”). Dashboard, calendar,
+gallery, analytics and reports all read the same synced data, and the app
+pulls the latest copy from your Sheet each time it opens.
+
+Manual alternative: paste [`apps-script/Code.gs`](../apps-script/Code.gs)
+yourself, set `SYNC_TOKEN`, deploy as above, then enter URL + token in
+**Settings → Google Sheets Sync**. Settings also shows your connected
+Sheet link and last-synced time, with Sync Now / Pull / Disconnect.
 
 ## How sync behaves
 
-- **Auto-sync:** after every add / edit / delete / import (debounced ~1s),
-  plus a pull when the app opens and when you come back online.
+- **Auto-sync:** after every add / edit / delete / MetaTrader or CSV
+  import (debounced ~1s), plus a pull when the app opens and a push when
+  you come back online. If you are offline, changes queue in the browser
+  and sync automatically on reconnect.
 - **Manual controls:** Sync Now (push), Pull from Sheet, Disconnect.
 - **Offline:** localStorage is the cache — everything works offline and
   syncs when reconnected.
