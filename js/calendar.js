@@ -35,7 +35,7 @@ function renderCalendar(){
     const dayNet = dayTrades.reduce((sum,t)=>sum+num(t.rr),0);
     const intensity = dayTrades.length ? Math.min(.30, .08+Math.abs(dayNet)/6*.22) : 0;
     const tint = dayTrades.length
-      ? `background:rgba(${dayNet>0?'16,185,129':dayNet<0?'251,77,109':'245,181,68'},${intensity})` : '';
+      ? `background:rgba(${dayNet>0?'24,73,204':dayNet<0?'251,77,109':'245,181,68'},${intensity})` : '';
     html += `<div class="cal-day ${dateStr===todayStr?'today':''}" style="${tint}" data-day="${dateStr}">
       <div class="dnum" data-note-day="${dateStr}" title="Open day">${day}${hasNote?' <span style="color:var(--gold)">●</span>':''}
       ${dayTrades.length?`<span class="day-net ${dayNet>=0?'pos':'neg'}">${fmtR(dayNet)}</span>`:''}</div>

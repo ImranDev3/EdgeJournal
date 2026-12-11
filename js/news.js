@@ -24,7 +24,7 @@ function impactClass(impact){
   return i.includes('high') ? 'high' : i.includes('medium') ? 'medium' : 'low';
 }
 function impactDot(impact){
-  const colors = { high:'#fb4d6d', medium:'#f59e0b', low:'#f5d67b' };
+  const colors = { high:'#e11d48', medium:'#f59e0b', low:'#3b82f6' };
   return `<span class="impact-dot" style="background:${colors[impactClass(impact)]}"></span>`;
 }
 function eventTime(ev){ return new Date(ev.date); }

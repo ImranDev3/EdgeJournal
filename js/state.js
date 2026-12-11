@@ -24,7 +24,7 @@ const DEFAULT_SETTINGS = {
   maxTradesPerDay: 3,
   checklistEnabled: false,
   checklist: ['Bias / direction clear','Key level marked','Entry confirmation seen','Risk within plan','RR at least 1:2'],
-  theme: 'dark',
+  theme: 'light',
   lastBackup: '',
   tagRules: [],
   strategies: [],

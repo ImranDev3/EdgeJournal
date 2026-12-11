@@ -82,7 +82,7 @@ function renderHeatmap(){
     let bg='';
     if(r!==undefined){
       const a = Math.min(.92, .3+Math.abs(r)/4*.62);
-      bg = r>0 ? `background:rgba(16,185,129,${a})` : r<0 ? `background:rgba(251,77,109,${a})` : 'background:rgba(245,181,68,.7)';
+      bg = r>0 ? `background:rgba(13,148,136,${a})` : r<0 ? `background:rgba(225,29,72,${a})` : 'background:rgba(245,181,68,.7)';
     }
     html += `<div class="heat-cell" style="${bg}" title="${key}${r!==undefined?' · '+fmtR(r):''}"></div>`;
   }
@@ -95,7 +95,7 @@ function lineChart(canvasId, points, color, fill, unit){
   const min=Math.min(0,...points), max=Math.max(0,...points), span=(max-min)||1, pad=38;
   const X=i=>pad+i*(w-pad*1.4)/(points.length-1);
   const Y=v=>h-30-(v-min)/span*(h-58);
-  ctx.strokeStyle='rgba(255,255,255,.07)'; ctx.fillStyle='rgba(154,163,178,.85)';
+  ctx.strokeStyle='rgba(24,73,204,.10)'; ctx.fillStyle='rgba(91,107,140,.85)';
   ctx.font='11px '+getComputedStyle(document.body).fontFamily;
   for(let i=0;i<=4;i++){ const v=min+span*i/4, y=Y(v);
     ctx.beginPath(); ctx.moveTo(pad,y); ctx.lineTo(w-12,y); ctx.stroke();
@@ -115,11 +115,11 @@ function drawDrawdown(){
   for(const t of sortedTrades(visibleTrades())){
     cum+=num(t.rr); peak=Math.max(peak,cum); pts.push(-(peak-cum));
   }
-  lineChart('drawdownChart', pts, '#fb4d6d', 'rgba(251,77,109,.30)', 'R');
+  lineChart('drawdownChart', pts, '#e11d48', 'rgba(225,29,72,.30)', 'R');
 }
 function drawCumPips(){
   let cum=0; const pts=[0, ...sortedTrades(visibleTrades()).map(t=>cum+=num(t.pips))];
-  lineChart('pipsChart', pts, '#34d399', 'rgba(16,185,129,.28)', 'pips');
+  lineChart('pipsChart', pts, '#2563eb', 'rgba(59,130,246,.25)', 'pips');
 }
 function drawHistogram(){
   const {ctx,w,h} = setupCanvas($('histChart'));
@@ -136,12 +136,12 @@ function drawHistogram(){
   buckets.forEach((b,i)=>{
     const bh=(b.n/maxN)*(h-78), x=pad+slot*i+(slot-barW)/2, y=h-42-bh;
     const grad=ctx.createLinearGradient(0,y,0,y+Math.max(bh,2));
-    if(i<2){ grad.addColorStop(0,'#fb4d6d'); grad.addColorStop(1,'#b3123a'); }
-    else{ grad.addColorStop(0,'#f5d67b'); grad.addColorStop(1,'#9a7b24'); }
+    if(i<2){ grad.addColorStop(0,'#e11d48'); grad.addColorStop(1,'#b3123a'); }
+    else{ grad.addColorStop(0,'#38bdf8'); grad.addColorStop(1,'#1849cc'); }
     ctx.fillStyle=grad; roundRect(ctx,x,y,barW,Math.max(bh,2),6); ctx.fill();
-    ctx.fillStyle='rgba(243,241,234,.92)'; ctx.textAlign='center';
+    ctx.fillStyle='rgba(16,42,92,.92)'; ctx.textAlign='center';
     if(b.n) ctx.fillText(b.n, x+barW/2, y-7);
-    ctx.fillStyle='rgba(154,163,178,.9)';
+    ctx.fillStyle='rgba(91,107,140,.9)';
     ctx.fillText(b.label, x+barW/2, h-16); ctx.textAlign='left';
   });
 }

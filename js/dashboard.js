@@ -62,7 +62,7 @@ function paintEquity(canvas, points, money, progress){
   const Y = v => h-30 - (v-min)/span*(h-58);
   equityMeta = { points, money, X, Y, w, h };
   const fmt = v => money ? '$'+Math.round(v).toLocaleString() : v.toFixed(1)+'R';
-  ctx.strokeStyle='rgba(255,255,255,.07)'; ctx.fillStyle='rgba(154,163,178,.85)';
+  ctx.strokeStyle='rgba(24,73,204,.10)'; ctx.fillStyle='rgba(91,107,140,.85)';
   ctx.font='11px '+getComputedStyle(document.body).fontFamily; ctx.lineWidth=1;
   for(let i=0;i<=4;i++){
     const v = min + span*i/4, y = Y(v);
@@ -79,7 +79,7 @@ function paintEquity(canvas, points, money, progress){
   // gradient area fill (fades in with progress)
   const grad = ctx.createLinearGradient(0,0,0,h);
   const rising = values[values.length-1] >= values[0];
-  grad.addColorStop(0, rising ? `rgba(16,185,129,${.34*progress})` : `rgba(251,77,109,${.34*progress})`);
+  grad.addColorStop(0, rising ? `rgba(59,130,246,${.30*progress})` : `rgba(225,29,72,${.34*progress})`);
   grad.addColorStop(1,'rgba(0,0,0,0)');
   ctx.beginPath(); ctx.moveTo(X(0),Y(points[0].value));
   for(let i=1;i<=upto;i++) ctx.lineTo(X(i),Y(points[i].value));
@@ -87,20 +87,20 @@ function paintEquity(canvas, points, money, progress){
   ctx.fillStyle=grad; ctx.fill();
   // the line itself
   const lineGrad = ctx.createLinearGradient(pad,0,w,0);
-  lineGrad.addColorStop(0,'#d4af37'); lineGrad.addColorStop(1, rising ? '#34d399' : '#fb4d6d');
+  lineGrad.addColorStop(0,'#1849cc'); lineGrad.addColorStop(1, rising ? '#38bdf8' : '#e11d48');
   ctx.beginPath(); ctx.moveTo(X(0),Y(points[0].value));
   for(let i=1;i<=upto;i++) ctx.lineTo(X(i),Y(points[i].value));
   ctx.lineTo(headX,headY);
   ctx.strokeStyle=lineGrad; ctx.lineWidth=2.8; ctx.lineJoin='round'; ctx.lineCap='round';
-  ctx.shadowColor = rising ? 'rgba(52,211,153,.55)' : 'rgba(251,77,109,.55)';
+  ctx.shadowColor = rising ? 'rgba(37,99,235,.55)' : 'rgba(225,29,72,.55)';
   ctx.shadowBlur = 10; ctx.stroke(); ctx.shadowBlur = 0;
   // glowing end point with pulse ring
   const pulse = 5 + Math.sin(performance.now()/280)*1.6;
   ctx.beginPath(); ctx.arc(headX,headY,pulse+5,0,Math.PI*2);
-  ctx.fillStyle = rising ? 'rgba(52,211,153,.20)' : 'rgba(251,77,109,.20)'; ctx.fill();
+  ctx.fillStyle = rising ? 'rgba(37,99,235,.20)' : 'rgba(225,29,72,.20)'; ctx.fill();
   ctx.beginPath(); ctx.arc(headX,headY,4.6,0,Math.PI*2);
-  ctx.fillStyle='#f5d67b'; ctx.fill();
-  ctx.strokeStyle='rgba(0,0,0,.35)'; ctx.lineWidth=1.4; ctx.stroke();
+  ctx.fillStyle='#2563eb'; ctx.fill();
+  ctx.strokeStyle='#ffffff'; ctx.lineWidth=1.6; ctx.stroke();
   if(progress < 1) return;
   // keep the end point gently pulsing after the draw completes
   if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
@@ -138,7 +138,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
     paintEquity(canvas, points, money, 1);
     const c2 = canvas.getContext('2d');
     c2.beginPath(); c2.arc(X(best),Y(p.value),6,0,Math.PI*2);
-    c2.fillStyle='#fff'; c2.fill(); c2.strokeStyle='#d4af37'; c2.lineWidth=2.4; c2.stroke();
+    c2.fillStyle='#fff'; c2.fill(); c2.strokeStyle='#1849cc'; c2.lineWidth=2.4; c2.stroke();
   });
   canvas.addEventListener('mouseleave', ()=>{ $('equityTooltip').hidden = true; drawEquity(); });
 });
@@ -163,12 +163,12 @@ function drawDonut(){
   ctx.clearRect(0,0,w,h);
   const total = s.wins + s.losses + s.bes;
   $('donutLegend').innerHTML =
-    `<span><span class="dot" style="background:#10b981"></span>Wins ${s.wins}</span>
-     <span><span class="dot" style="background:#fb4d6d"></span>Losses ${s.losses}</span>
-     <span><span class="dot" style="background:#f5b544"></span>Breakeven ${s.bes}</span>`;
+    `<span><span class="dot" style="background:#1849cc"></span>Wins ${s.wins}</span>
+     <span><span class="dot" style="background:#e11d48"></span>Losses ${s.losses}</span>
+     <span><span class="dot" style="background:#38bdf8"></span>Breakeven ${s.bes}</span>`;
   if(!total){ emptyChart(ctx,w,h,'No trades yet'); return; }
   const cx=w/2, cy=h/2, r=Math.min(w,h)/2-18, inner=r*0.62;
-  const parts=[[s.wins,'#10b981'],[s.losses,'#fb4d6d'],[s.bes,'#f5b544']];
+  const parts=[[s.wins,'#1849cc'],[s.losses,'#e11d48'],[s.bes,'#38bdf8']];
   let angle=-Math.PI/2;
   for(const [count,color] of parts){
     if(!count) continue;
@@ -179,11 +179,11 @@ function drawDonut(){
     ctx.closePath(); ctx.fillStyle=color; ctx.fill();
     angle += sweep;
   }
-  ctx.fillStyle=getComputedStyle(document.body).getPropertyValue('--text').trim()||'#f3f1ea'; ctx.textAlign='center';
+  ctx.fillStyle=getComputedStyle(document.body).getPropertyValue('--text').trim()||'#102a5c'; ctx.textAlign='center';
   ctx.font='800 30px '+getComputedStyle(document.body).fontFamily;
   ctx.fillText(s.winRate.toFixed(0)+'%', cx, cy+2);
   ctx.font='12px '+getComputedStyle(document.body).fontFamily;
-  ctx.fillStyle='rgba(154,163,178,.95)';
+  ctx.fillStyle='rgba(91,107,140,.95)';
   ctx.fillText('win rate', cx, cy+22);
   ctx.textAlign='left';
 }
@@ -199,7 +199,7 @@ function drawMonthly(){
   if(!keys.length){ emptyChart(ctx,w,h,'Monthly results will appear here'); return; }
   const maxAbs = Math.max(1,...keys.map(k=>Math.abs(byMonth[k])));
   const pad=36, chartH=h-64, zeroY=28+chartH/2;
-  ctx.strokeStyle='rgba(255,255,255,.14)'; ctx.lineWidth=1;
+  ctx.strokeStyle='rgba(24,73,204,.25)'; ctx.lineWidth=1;
   ctx.beginPath(); ctx.moveTo(pad,zeroY); ctx.lineTo(w-12,zeroY); ctx.stroke();
   const slot=(w-pad-16)/keys.length, barW=Math.min(56,slot*0.55);
   ctx.font='11.5px '+getComputedStyle(document.body).fontFamily;
@@ -207,13 +207,13 @@ function drawMonthly(){
     const v=byMonth[k], bh=Math.abs(v)/maxAbs*(chartH/2-8);
     const x=pad+slot*i+(slot-barW)/2, y=v>=0?zeroY-bh:zeroY;
     const grad=ctx.createLinearGradient(0,y,0,y+Math.max(bh,2));
-    if(v>=0){ grad.addColorStop(0,'#34d399'); grad.addColorStop(1,'#0b7a5c'); }
-    else{ grad.addColorStop(0,'#fb4d6d'); grad.addColorStop(1,'#b3123a'); }
+    if(v>=0){ grad.addColorStop(0,'#38bdf8'); grad.addColorStop(1,'#1849cc'); }
+    else{ grad.addColorStop(0,'#e11d48'); grad.addColorStop(1,'#b3123a'); }
     ctx.fillStyle=grad;
     roundRect(ctx,x,y,barW,Math.max(bh,2),6); ctx.fill();
-    ctx.fillStyle='rgba(243,241,234,.92)'; ctx.textAlign='center';
+    ctx.fillStyle='rgba(16,42,92,.92)'; ctx.textAlign='center';
     ctx.fillText(fmtR(v), x+barW/2, v>=0? y-7 : y+bh+15);
-    ctx.fillStyle='rgba(154,163,178,.9)';
+    ctx.fillStyle='rgba(91,107,140,.9)';
     const label=new Date(k+'-02T12:00:00').toLocaleDateString('en-GB',{month:'short',year:'2-digit'});
     ctx.fillText(label, x+barW/2, h-10);
     ctx.textAlign='left';
@@ -226,7 +226,7 @@ function roundRect(ctx,x,y,w,h,r){
   ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath();
 }
 function emptyChart(ctx,w,h,msg){
-  ctx.fillStyle='rgba(154,163,178,.9)'; ctx.textAlign='center';
+  ctx.fillStyle='rgba(91,107,140,.9)'; ctx.textAlign='center';
   ctx.font='14px '+getComputedStyle(document.body).fontFamily;
   ctx.fillText(msg,w/2,h/2); ctx.textAlign='left';
 }

@@ -101,7 +101,7 @@ function drawSimChart(actual, simulated){
   const maxLen=Math.max(actual.length, simulated.length);
   const X=i=>pad+i*(w-pad*1.4)/Math.max(1,maxLen-1);
   const Y=v=>h-30-(v-min)/span*(h-58);
-  ctx.strokeStyle='rgba(255,255,255,.07)'; ctx.fillStyle='rgba(154,163,178,.85)';
+  ctx.strokeStyle='rgba(24,73,204,.10)'; ctx.fillStyle='rgba(91,107,140,.85)';
   ctx.font='11px '+getComputedStyle(document.body).fontFamily;
   for(let i=0;i<=4;i++){ const v=min+span*i/4, y=Y(v);
     ctx.beginPath(); ctx.moveTo(pad,y); ctx.lineTo(w-12,y); ctx.stroke();
@@ -109,10 +109,10 @@ function drawSimChart(actual, simulated){
   const plot=(pts,color)=>{ ctx.beginPath(); ctx.moveTo(X(0),Y(pts[0]));
     pts.forEach((p,i)=>ctx.lineTo(X(i),Y(p)));
     ctx.strokeStyle=color; ctx.lineWidth=2.6; ctx.lineJoin='round'; ctx.stroke(); };
-  plot(actual,'rgba(154,163,178,.8)');
-  plot(simulated,'#d4af37');
-  ctx.fillStyle='rgba(154,163,178,.95)'; ctx.fillText('— actual', pad+6, 20);
-  ctx.fillStyle='#f5d67b'; ctx.fillText('— simulated', pad+76, 20);
+  plot(actual,'rgba(91,107,140,.8)');
+  plot(simulated,'#1849cc');
+  ctx.fillStyle='rgba(91,107,140,.95)'; ctx.fillText('— actual', pad+6, 20);
+  ctx.fillStyle='#2563eb'; ctx.fillText('— simulated', pad+76, 20);
 }
 $('simRunBtn').addEventListener('click', ()=>{
   const type=$('simExcludeType').value, value=$('simExcludeValue').value;
@@ -176,10 +176,10 @@ $('mcRunBtn').addEventListener('click', ()=>{
   counts.forEach((n,i)=>{
     const bh=(n/maxN)*(h-66), x=pad+slot*i+(slot-barW)/2, y=h-40-bh;
     const midVal=min+span*(i+.5)/bins;
-    ctx.fillStyle=midVal>=0?'rgba(16,185,129,.85)':'rgba(251,77,109,.85)';
+    ctx.fillStyle=midVal>=0?'rgba(24,73,204,.85)':'rgba(225,29,72,.85)';
     roundRect(ctx,x,y,barW,Math.max(bh,1),4); ctx.fill();
   });
-  ctx.fillStyle='rgba(154,163,178,.9)'; ctx.textAlign='center';
+  ctx.fillStyle='rgba(91,107,140,.9)'; ctx.textAlign='center';
   ctx.fillText(fmtR(min), pad+20, h-14);
   ctx.fillText('final R distribution', w/2, h-14);
   ctx.fillText(fmtR(max), w-pad-20, h-14); ctx.textAlign='left';
