@@ -444,8 +444,12 @@
         <thead><tr><th>Time</th><th>Currency</th><th>Impact</th><th>Event</th><th>Actual</th><th>Forecast</th><th>Previous</th></tr></thead>
         <tbody id="newsTableBody"><tr><td colspan="7">Loading events…</td></tr></tbody>
       </table></div>
+      <div class="section-title" style="font-size:17px;margin:22px 0 4px">Live Economic Calendar — TradingView</div>
+      <div class="section-sub" style="margin-bottom:12px">Always-on fallback: CPI, PMI, NFP, FOMC and rate decisions straight from TradingView, even if the table feed above is unreachable.</div>
+      <div class="tv-frame-wrap"><iframe class="tv-frame tv-events-frame" loading="lazy" title="TradingView economic calendar"
+        src='https://www.tradingview.com/embed-widget/events/?locale=en#{"colorTheme":"light","isTransparent":false,"width":"100%","height":560,"importanceFilter":"-1,0,1","currencyFilter":"USD,EUR,GBP,JPY,AUD,CAD,CHF,NZD,CNY"}'></iframe></div>
       <p style="color:var(--faint);font-size:12.5px;margin-top:14px;line-height:1.7">
-        Calendar: ForexFactory weekly feed (via CORS proxy when the browser blocks the direct read) ·
+        Calendar: ForexFactory weekly feed (via CORS proxy when the browser blocks the direct read, cached 6h) + TradingView events widget ·
         Prices in the Dashboard ticker: Binance public data. Delayed/indicative only — not financial advice.
         Always confirm red-folder events before trading around them.</p>
     </div>
