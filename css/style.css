@@ -903,3 +903,33 @@
     border-color:rgba(255,255,255,.45);box-shadow:0 8px 22px rgba(0,0,0,.35)}
   .sidebar .side-item:focus-visible{outline:3px solid rgba(125,211,252,.8);outline-offset:2px}
   .sidebar .side-group,body.sidebar-expanded .sidebar .side-group{color:#a9c6fb}
+
+  /* Live Chart picker: search + category tabs (TradingView style) */
+  .chart-picker{background:var(--tint);border:1.5px solid var(--line);
+    border-radius:16px;padding:14px;margin-bottom:12px}
+  .chart-search-wrap{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+  .chart-search-ico{font-size:22px;font-weight:800;color:var(--gold);line-height:1}
+  .chart-search{flex:1;min-width:0;font-family:inherit;font-size:16px;font-weight:650;
+    color:var(--ink);background:var(--card);border:1.5px solid var(--line-strong);
+    border-radius:12px;padding:12px 16px;outline:none}
+  .chart-search:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(24,73,204,.22)}
+  .chart-current{flex:none;font-weight:850;font-size:15px;color:#ffffff;
+    background:linear-gradient(135deg,#2563eb,#1849cc);border-radius:999px;padding:9px 16px}
+  .chart-cat-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .chart-cat-tab{font-family:inherit;font-size:14.5px;font-weight:800;cursor:pointer;
+    color:var(--muted);background:var(--card);border:1.5px solid var(--line);
+    border-radius:999px;padding:9px 20px;transition:all .15s}
+  .chart-cat-tab:hover{color:var(--ink);border-color:var(--gold)}
+  .chart-cat-tab.active{color:#ffffff;background:linear-gradient(135deg,#2563eb,#1849cc);
+    border-color:#1849cc;box-shadow:0 8px 20px rgba(24,73,204,.35)}
+  .chart-picker .chart-symbols{margin-bottom:0}
+  .chart-chip-cat{font-size:11px;font-weight:800;opacity:.75;text-transform:uppercase;
+    letter-spacing:.4px;margin-left:4px}
+  .chart-no-results{color:var(--muted);font-weight:650;font-size:14px;padding:6px 2px}
+  .chart-big-btn{font-size:15.5px!important;font-weight:850!important;padding:13px 24px!important;
+    border-radius:13px!important}
+  #chartFullscreenBtn{box-shadow:0 10px 26px rgba(24,73,204,.4)}
+  @media (max-width:600px){
+    .chart-current{display:none}
+    .chart-big-btn{padding:12px 16px!important;font-size:14.5px!important}
+  }
