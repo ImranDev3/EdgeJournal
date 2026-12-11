@@ -240,7 +240,11 @@ $('importConfirm').addEventListener('click', ()=>{
   calCursor = initialCalendarMonth();
   renderAll();
   $('importPreview').hidden = true;
-  toast(`${pendingImport.length} trades added to ${defaultAccount()} — see them in Calendar, Reports and Analytics.`);
+  const importedCount = pendingImport.length;
+  if(typeof syncConfig === 'function' && syncConfig().url)
+    toast(`Imported ${importedCount} trades → saving to your Google Sheet…`);
+  else
+    toast(`${importedCount} trades added to ${defaultAccount()} — see them in Calendar, Reports and Analytics.`);
   pendingImport = [];
 });
 
