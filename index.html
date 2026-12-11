@@ -415,12 +415,21 @@
         <div class="section-title" style="font-size:22px">📈 Live Chart</div>
         <div class="section-sub">Free live market chart by TradingView — pick a symbol and timeframe. Delayed/indicative on some feeds; not financial advice.</div></div>
         <div class="chart-actions">
-          <button class="btn btn-sm" id="chartExpandBtn" type="button" aria-pressed="false">⛶ Expand</button>
-          <button class="btn btn-sm btn-gold" id="chartFullscreenBtn" type="button">⛶ Fullscreen</button>
-          <a class="btn btn-sm" id="tvOpenLink" href="https://www.tradingview.com/chart/?symbol=OANDA%3AXAUUSD" target="_blank" rel="noopener">↗ Open in TradingView</a>
+          <button class="btn chart-big-btn" id="chartExpandBtn" type="button" aria-pressed="false">⛶ Expand</button>
+          <button class="btn btn-gold chart-big-btn" id="chartFullscreenBtn" type="button">⛶ Fullscreen</button>
+          <a class="btn chart-big-btn" id="tvOpenLink" href="https://www.tradingview.com/chart/?symbol=OANDA%3AXAUUSD" target="_blank" rel="noopener">↗ Open in TradingView</a>
         </div>
       </div>
-      <div class="chart-symbols" id="chartSymbols" role="group" aria-label="Symbol"></div>
+      <div class="chart-picker">
+        <div class="chart-search-wrap">
+          <span class="chart-search-ico" aria-hidden="true">⌕</span>
+          <input id="chartSearch" class="chart-search" type="search" autocomplete="off"
+            placeholder="Search symbol — Gold, EURUSD, BTC, Nasdaq, AAPL…" aria-label="Search chart symbol">
+          <div class="chart-current" id="chartCurrent" title="Current symbol"></div>
+        </div>
+        <div class="chart-cat-tabs" id="chartCatTabs" role="tablist" aria-label="Symbol category"></div>
+        <div class="chart-symbols" id="chartSymbols" role="group" aria-label="Symbol"></div>
+      </div>
       <div class="chart-tfs" id="chartTimeframes" role="group" aria-label="Timeframe"></div>
       <div class="tv-frame-wrap" id="tvFrameWrap">
         <div class="tv-placeholder" id="tvPlaceholder">Chart loads when you open this section…</div>
