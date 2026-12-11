@@ -91,7 +91,7 @@ function ensureSheet_(ss, name, headers) {
   if (sheet.getLastRow() === 0) {
     sheet.appendRow(headers);
     sheet.getRange(1, 1, 1, headers.length)
-      .setFontWeight('bold').setBackground('#d4af37').setFontColor('#1a1405');
+      .setFontWeight('bold').setBackground('#1849cc').setFontColor('#ffffff');
     sheet.setFrozenRows(1);
   }
   return sheet;
