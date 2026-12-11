@@ -75,6 +75,32 @@ function openLiveChart(){
 function saveChartChoice(){
   try{ localStorage.setItem(LS_CHART, JSON.stringify({ symbol:chartSymbol, interval:chartInterval })); }catch(e){}
 }
+/* Big chart: Expand toggle (full content width, sidebar hidden)
+   + native Fullscreen on the chart wrapper. */
+function setChartExpanded(on){
+  document.body.classList.toggle('chart-expanded', !!on);
+  const btn = $('chartExpandBtn');
+  if(btn){
+    btn.textContent = on ? '⛶ Shrink' : '⛶ Expand';
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+}
+function toggleChartFullscreen(){
+  const wrap = $('tvFrameWrap');
+  if(!wrap) return;
+  loadLiveChart(false); // make sure the iframe exists first
+  if(document.fullscreenElement){
+    document.exitFullscreen().catch(()=>{});
+    return;
+  }
+  const req = wrap.requestFullscreen || wrap.webkitRequestFullscreen;
+  if(req){
+    const p = req.call(wrap);
+    if(p && p.catch) p.catch(()=> setChartExpanded(true)); // fallback: expand in-page
+  }else{
+    setChartExpanded(!document.body.classList.contains('chart-expanded'));
+  }
+}
 document.addEventListener('DOMContentLoaded', ()=>{
   renderChartChips(); // chips ready; iframe stays unloaded until section opens
   const symBox = $('chartSymbols'), tfBox = $('chartTimeframes');
@@ -85,5 +111,14 @@ document.addEventListener('DOMContentLoaded', ()=>{
   if(tfBox) tfBox.addEventListener('click', e=>{
     const btn = e.target.closest('[data-chart-interval]'); if(!btn) return;
     chartInterval = btn.dataset.chartInterval; saveChartChoice(); renderChartChips(); loadLiveChart(true);
+  });
+  const expandBtn = $('chartExpandBtn'), fsBtn = $('chartFullscreenBtn');
+  if(expandBtn) expandBtn.addEventListener('click', ()=>{
+    loadLiveChart(false);
+    setChartExpanded(!document.body.classList.contains('chart-expanded'));
+  });
+  if(fsBtn) fsBtn.addEventListener('click', toggleChartFullscreen);
+  document.addEventListener('fullscreenchange', ()=>{
+    if(fsBtn) fsBtn.textContent = document.fullscreenElement ? '⛶ Exit Fullscreen' : '⛶ Fullscreen';
   });
 });
