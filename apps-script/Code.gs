@@ -124,6 +124,8 @@ function loadAll_(ss) {
   return {
     ok: true,
     spreadsheetName: ss.getName(),
+    spreadsheetUrl: ss.getUrl(),
+    spreadsheetId: ss.getId(),
     trades: trades,
     dailyNotes: dailyNotes,
     settings: settings,
