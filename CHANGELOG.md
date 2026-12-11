@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased — One-click Sign in with Google
+- Dashboard banner + Settings: primary **Sign in with Google** button
+  (Google Identity Services OAuth token client, no server) with the
+  existing wizard kept as **Manual setup** fallback
+- On sign-in, EdgeJournal finds or auto-creates the "EdgeJournal
+  Database" spreadsheet in the user's own Drive (Drive `drive.file` +
+  Sheets APIs), pulls existing data, then auto-syncs every
+  add/edit/delete/import (debounced); header pill shows
+  `Google ✓ <name>`; sign out revokes the token (memory/sessionStorage
+  only). One-click takes precedence over Apps Script sync when signed in
+- Owner one-time setup: paste a Google OAuth Web Client ID into
+  `js/google-config.js` — exact clicks in
+  `docs/GOOGLE_ONE_CLICK_SETUP.md`. Until then the button shows an honest
+  setup-needed message, never a fake login
+
 ## Unreleased — Google Drive setup wizard
 - Dashboard "Connect your Google Drive database" banner + 3-step setup
   wizard: one-click copy of the connector code (private token auto-generated

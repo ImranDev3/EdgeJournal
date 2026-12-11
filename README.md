@@ -133,16 +133,22 @@ Gallery and Analytics exactly like manual ones, tagged with their source:
   your host — the app itself already works offline as one file)
 
 ### ☁️ Google Drive Database — your own auto-database
-- Click **Connect Google** on the Dashboard and follow the 3-step wizard
-  (one-time ~2 min): copy the connector code with one click, deploy it in
-  your Google account, paste the URL — your **“EdgeJournal Database”**
-  Google Sheet auto-creates in **your Drive**
-- Then it is **fully automatic**: every trade you add and every MetaTrader
-  or CSV import auto-saves to your Sheet; dashboard, calendar and reports
-  always use the same data. Header shows `Google Drive ✓ Synced`
+- **⚡ One click:** click **Sign in with Google** on the Dashboard, pick your
+  account — done. Your **“EdgeJournal Database”** Google Sheet auto-creates
+  in **your Drive** and every change auto-saves. Nothing to copy or paste.
+  (Site owner does a one-time Google Cloud setup first:
+  [docs/GOOGLE_ONE_CLICK_SETUP.md](docs/GOOGLE_ONE_CLICK_SETUP.md). Until
+  then the button shows a setup-needed message — never a fake login.)
+- **Manual setup (fallback):** the 3-step wizard — copy the connector code
+  with one click, deploy it in your Google account, paste the URL. Works
+  everywhere, including `file://`.
+- Then it is **fully automatic**: every trade you add/edit/delete and every
+  MetaTrader or CSV import auto-saves to your Sheet; dashboard, calendar
+  and reports always use the same data. Header shows `Google ✓ <your name>`
 - Every person gets **their own** sheet in **their own** account — separate
   data for you, your friend, anyone. Offline queue + last-write-wins
-- Guide: [docs/GOOGLE_SHEETS_SYNC.md](docs/GOOGLE_SHEETS_SYNC.md)
+- Guides: [docs/GOOGLE_ONE_CLICK_SETUP.md](docs/GOOGLE_ONE_CLICK_SETUP.md) ·
+  [docs/GOOGLE_SHEETS_SYNC.md](docs/GOOGLE_SHEETS_SYNC.md)
 
 ### ⚙️ Settings
 - Your own **setup names** and **emotions** lists, used throughout the trade form
@@ -250,11 +256,13 @@ js/tools.js           session clock, calculators, simulators
 js/playbook.js        strategies, auto-tag rules, prop firm tracker
 js/import.js          MetaTrader / CSV import
 js/news.js            live news ticker + economic calendar
-js/sync.js            Google Sheets sync client
+js/sync.js            Google Sheets sync client (manual Apps Script fallback)
+js/google-config.js   Google Client ID for one-click sign-in (owner setup)
+js/google-auth.js     one-click Sign in with Google (GIS, Drive + Sheets APIs)
 js/settings.js        settings, daily notes
 js/app.js             boot, navigation, theme, shortcuts
 apps-script/Code.gs   your Google Sheets database backend (deploy in your account)
-docs/                 FEATURES · IMPORT_GUIDE · GOOGLE_SHEETS_SYNC · ROADMAP
+docs/                 FEATURES · IMPORT_GUIDE · GOOGLE_ONE_CLICK_SETUP · GOOGLE_SHEETS_SYNC · ROADMAP
 ```
 
 Full feature list: [docs/FEATURES.md](docs/FEATURES.md) ·

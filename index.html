@@ -72,9 +72,11 @@
       <div class="sync-banner-icon" aria-hidden="true">☁️</div>
       <div class="sync-banner-text">
         <b>Connect your Google Drive database</b>
-        <span>Your trades auto-save to your own Google Sheet — MetaTrader imports, manual trades, reports and calendar, all backed up automatically in your Drive. One-time 2-minute setup, then fully automatic.</span>
+        <span>One click — sign in with Google and your trades auto-save to your own Google Sheet in your Drive. No copy-paste, nothing manual. MetaTrader imports, manual trades, reports and calendar, all backed up automatically.</span>
+        <span id="googleBannerNote" hidden></span>
       </div>
-      <button class="btn btn-gold btn-sm" id="syncBannerConnectBtn">Connect Google</button>
+      <button class="btn btn-gold btn-sm" data-google-signin>Sign in with Google</button>
+      <button class="btn btn-sm" id="syncBannerConnectBtn">Manual setup</button>
       <button class="x-btn sync-banner-x" id="syncBannerDismissBtn" title="Dismiss" aria-label="Dismiss">✕</button>
     </div>
     <div class="glass hero">
@@ -586,7 +588,22 @@
       <div class="card-head"><div>
         <div class="section-title">☁️ Google Sheets Sync — your own database</div>
         <div class="section-sub">Connect your Google account once; your journal auto-creates its database in YOUR Google Sheet and auto-syncs every change</div></div></div>
+      <div class="sync-connected" id="googleOneClickInfo">
+        <b>⚡ One click (easy):</b> sign in with Google — your
+        “EdgeJournal Database” Sheet auto-creates in your Drive and every
+        change auto-saves. Nothing to copy or paste.
+        <div id="googleStatusText" style="margin-top:6px;font-weight:600">
+          Not signed in. One click connects your own Google Sheet database.
+        </div>
+        <div class="toolbar" style="margin-top:10px">
+          <button class="btn btn-gold btn-sm" data-google-signin>Sign in with Google</button>
+          <button class="btn btn-sm" id="googleSyncNowBtn">Sync Now</button>
+          <a class="btn btn-sm" id="googleSheetLink" href="#" target="_blank" rel="noopener" hidden>↗ Open my Google Sheet</a>
+          <button class="btn btn-sm btn-danger" data-google-signout hidden>Sign out</button>
+        </div>
+      </div>
       <p style="color:var(--muted);font-size:14px;line-height:1.75;margin-bottom:16px">
+        <b style="color:var(--text)">Manual setup (fallback):</b>
         EdgeJournal has no server and no shared database. Each person deploys a tiny
         free script in <b style="color:var(--text)">their own Google account</b> (one-time, ~2 minutes):
         it auto-creates a spreadsheet called <b style="color:var(--text)">“EdgeJournal Database”</b> in your Drive,
@@ -921,6 +938,8 @@
 <script src="js/import.js"></script>
 <script src="js/settings.js"></script>
 <script src="js/sync.js"></script>
+<script src="js/google-config.js"></script>
+<script src="js/google-auth.js"></script>
 <script src="js/news.js"></script>
 <script src="js/app.js"></script>
 </body>
